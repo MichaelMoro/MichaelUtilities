@@ -1,6 +1,6 @@
 /* ============================================================
    shopping.css — stili specifici per lista-spesa.html
-   Palette Soft Neutrals: #F0F5F7 · #295255 · #577877 · #162623
+   Palette Linen Warm: #f4ede4 · #264653 · #2a9d8f · #e76f51
    ============================================================ */
 
 /* ── Scoreboard ──────────────────────────────────── */
@@ -124,7 +124,7 @@
   color: #fff;
   padding: 13px 20px 18px;
   display: flex; align-items: center; gap: 10px;
-  box-shadow: 0 -2px 20px rgba(22,38,35,0.20);
+  box-shadow: 0 -2px 20px rgba(38,70,83,0.20);
   transform: translateY(100%);
   transition: transform .28s cubic-bezier(0.16,1,0.3,1);
 }
