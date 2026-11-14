@@ -98,7 +98,8 @@
   padding: 9px 11px; border: 1.5px solid var(--border);
   border-radius: var(--r-sm); background: var(--surface);
   font-size: 0.875rem; font-family: inherit; color: var(--ink);
-  outline: none; cursor: pointer; min-width: 150px; transition: border-color .16s;
+  outline: none; cursor: pointer; flex: 1; min-width: 150px;
+  transition: border-color .16s;
 }
 .select-filter:focus { border-color: var(--green); }
 
