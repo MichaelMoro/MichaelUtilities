@@ -253,11 +253,7 @@
           <div class="drawer-title" id="drawer-name"></div>
           <div class="drawer-subtitle" id="drawer-subtitle"></div>
         </div>
-        <div class="drawer-actions">
-          <button class="btn btn--ghost btn--sm" id="drawer-edit">Modifica</button>
-          <button class="btn btn--danger btn--sm" id="drawer-delete">Elimina</button>
-          <button class="modal-close" id="drawer-close">&#x2715;</button>
-        </div>
+        <button class="modal-close" id="drawer-close">&#x2715;</button>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="detail">Dettagli</button>
@@ -266,39 +262,88 @@
     </div>
     <div class="drawer-body">
       <div class="tab-panel active" id="tab-detail">
-        <div class="detail-section">
-          <div class="detail-field">
-            <div class="detail-field__label">Quantità</div>
-            <div class="qty-control">
-              <button class="qty-btn" id="qty-minus">&#8722;</button>
-              <div class="qty-display num" id="qty-display">—</div>
-              <span class="qty-unit" id="qty-unit"></span>
-              <button class="qty-btn" id="qty-plus">+</button>
+
+        <!-- ══ HERO QUANTITÀ ═══════════════════════════════════ -->
+        <div class="qty-hero">
+          <div class="qty-hero__label">Quantità attuale</div>
+          <div class="qty-hero__main">
+            <button class="qty-hero__btn qty-hero__btn--minus" id="qty-minus">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="qty-hero__value-wrap">
+              <div class="qty-hero__value num" id="qty-display">—</div>
+              <div class="qty-hero__unit" id="qty-unit"></div>
             </div>
-          </div>
-          <div class="detail-field">
-            <div class="detail-field__label">Soglia minima</div>
-            <div class="detail-field__value" id="detail-soglia">—</div>
-          </div>
-          <div class="detail-field">
-            <div class="detail-field__label">Posizione in casa</div>
-            <div id="detail-posizione"></div>
-          </div>
-          <div class="detail-field">
-            <div class="detail-field__label">Note</div>
-            <div id="detail-note"></div>
+            <button class="qty-hero__btn qty-hero__btn--plus" id="qty-plus">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
+
+        <!-- ══ STATUS SCORTE ═══════════════════════════════════ -->
+        <div class="stock-status" id="stock-status">
+          <div class="stock-status__bar">
+            <div class="stock-status__fill" id="stock-status__fill"></div>
+            <div class="stock-status__threshold" id="stock-status__threshold"></div>
+          </div>
+          <div class="stock-status__labels">
+            <span class="stock-status__label" id="stock-status__text">—</span>
+            <span class="stock-status__soglia">Soglia: <span id="detail-soglia">—</span></span>
+          </div>
+        </div>
+
+        <!-- ══ CARD POSIZIONE ═════════════════════════════════ -->
+        <div class="detail-card">
+          <div class="detail-card__header">
+            <span class="detail-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </span>
+            <span class="detail-card__title">Posizione in casa</span>
+          </div>
+          <div class="detail-card__body" id="detail-posizione"></div>
+        </div>
+
+        <!-- ══ CARD NOTE ═════════════════════════════════════ -->
+        <div class="detail-card">
+          <div class="detail-card__header">
+            <span class="detail-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/>
+              </svg>
+            </span>
+            <span class="detail-card__title">Note</span>
+          </div>
+          <div class="detail-card__body" id="detail-note"></div>
+        </div>
+
       </div>
       <div class="tab-panel" id="tab-prices">
         <div class="price-summary" id="price-summary" style="display:none"></div>
         <div class="price-history" id="price-history">
           <div class="loading-state"><div class="spinner"></div></div>
         </div>
-        <div style="padding: 0 22px 14px;">
+        <div class="price-add-wrap">
           <button class="btn btn--ghost btn--sm" id="drawer-add-price">+ Aggiungi acquisto</button>
         </div>
       </div>
+    </div>
+
+    <!-- ══ BOTTOM BAR: azioni persistenti ═══════════════════════ -->
+    <div class="drawer-bottombar">
+      <button class="btn btn--ghost drawer-bottombar__edit" id="drawer-edit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Modifica
+      </button>
+      <button class="btn btn--danger drawer-bottombar__delete" id="drawer-delete">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+        </svg>
+        Elimina
+      </button>
     </div>
   </div>
 

@@ -256,9 +256,8 @@
 .drawer-header__top {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px;
 }
-.drawer-title { font-size: 1rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-.drawer-subtitle { font-size: 0.75rem; color: var(--ink-3); margin-top: 2px; font-weight: 500; }
-.drawer-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.drawer-title { font-size: 1.25rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.drawer-subtitle { font-size: 0.75rem; color: var(--ink-3); margin-top: 4px; font-weight: 500; }
 
 .tabs { display: flex; gap: 2px; }
 .tab-btn {
@@ -270,45 +269,135 @@
 .tab-btn:hover:not(.active) { background: var(--surface-2); color: var(--ink-2); }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
-.drawer-body { flex: 1; overflow-y: auto; }
+.drawer-body { flex: 1; overflow-y: auto; padding-bottom: 10px; }
 
-.detail-section { padding: 18px 20px; }
-.detail-field { margin-bottom: 16px; }
-.detail-field__label {
-  font-size: 0.65rem; font-weight: 800; color: var(--ink-4);
-  text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;
+/* ── HERO QUANTITÀ ──────────────────────────────── */
+.qty-hero {
+  padding: 24px 20px 18px;
+  text-align: center;
 }
-.detail-field__value { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
-.detail-field__empty { font-size: 0.8125rem; color: var(--ink-4); font-style: italic; }
-
-.qty-control { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
-.qty-btn {
-  width: 30px; height: 30px; border-radius: var(--r-sm);
-  border: 1px solid var(--border); background: var(--surface-2);
-  cursor: pointer; font-size: 1.1rem; color: var(--ink-2); font-family: inherit;
-  display: flex; align-items: center; justify-content: center; transition: all .14s;
+.qty-hero__label {
+  font-size: 0.7rem; font-weight: 800; color: var(--ink-4);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
 }
-.qty-btn:hover { background: var(--surface-3); border-color: var(--border-mid); }
-.qty-display { font-size: 1.0625rem; font-weight: 800; min-width: 52px; text-align: center; }
-.qty-unit { font-size: 0.7rem; color: var(--ink-3); font-weight: 700; }
+.qty-hero__main {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.qty-hero__btn {
+  width: 52px; height: 52px; border-radius: var(--r);
+  border: none; cursor: pointer; font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .14s, box-shadow .14s; flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+.qty-hero__btn svg { width: 22px; height: 22px; }
+.qty-hero__btn--minus {
+  background: var(--surface-2); color: var(--ink-2);
+  border: 1.5px solid var(--border);
+}
+.qty-hero__btn--minus:hover { background: var(--surface-3); transform: scale(1.05); }
+.qty-hero__btn--minus:active { transform: scale(0.95); }
+.qty-hero__btn--plus {
+  background: var(--green); color: #fff; border: 1.5px solid var(--green);
+}
+.qty-hero__btn--plus:hover { background: var(--green-mid); transform: scale(1.05); }
+.qty-hero__btn--plus:active { transform: scale(0.95); }
+.qty-hero__value-wrap {
+  display: flex; flex-direction: column; align-items: center; min-width: 100px;
+}
+.qty-hero__value {
+  font-size: 3rem; font-weight: 800; color: var(--ink);
+  line-height: 1; letter-spacing: -0.03em;
+}
+.qty-hero__unit {
+  font-size: 0.8rem; font-weight: 700; color: var(--ink-3);
+  margin-top: 4px; text-transform: lowercase;
+}
 
+/* ── STATUS SCORTE (barra visiva) ──────────────── */
+.stock-status {
+  margin: 0 20px 16px;
+  padding: 12px 14px;
+  background: var(--surface-2); border-radius: var(--r);
+  border: 1px solid var(--border);
+}
+.stock-status__bar {
+  height: 10px; border-radius: 5px;
+  background: var(--surface-3);
+  margin-bottom: 8px; overflow: hidden;
+}
+.stock-status__fill {
+  height: 100%; border-radius: 5px;
+  transition: width .4s cubic-bezier(0.16,1,0.3,1), background .2s;
+  background: var(--green);
+  min-width: 4px; /* visibile anche al minimo */
+}
+.stock-status__fill--low { background: var(--red); }
+.stock-status__fill--mid { background: var(--amber); }
+/* nessun marker verticale — troppo confusionario */
+.stock-status__threshold { display: none; }
+.stock-status__labels {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px;
+}
+.stock-status__label {
+  font-size: 0.8rem; font-weight: 700; flex: 1;
+}
+.stock-status__label--ok { color: var(--green); }
+.stock-status__label--low { color: var(--red); }
+.stock-status__label--mid { color: var(--amber); }
+.stock-status__soglia {
+  font-size: 0.7rem; color: var(--ink-4); font-weight: 600; white-space: nowrap;
+}
+
+/* ── CARD DETTAGLIO (posizione, note) ──────────── */
+.detail-card {
+  margin: 0 20px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.detail-card__header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px 8px;
+}
+.detail-card__icon {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  background: var(--green-pale); color: var(--green);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.detail-card__icon svg { width: 16px; height: 16px; }
+.detail-card__title {
+  font-size: 0.7rem; font-weight: 800; color: var(--ink-4);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.detail-card__body {
+  padding: 0 14px 14px;
+  font-size: 0.9rem; font-weight: 600; color: var(--ink);
+  line-height: 1.5;
+}
+.detail-card__body--empty {
+  color: var(--ink-4); font-style: italic; font-weight: 500;
+}
+
+/* ── Storico prezzi ─────────────────────────────── */
 .price-summary {
-  display: flex; margin: 0 20px 12px;
-  background: var(--surface-2); border-radius: var(--r-sm);
+  display: flex; margin: 16px 20px 12px;
+  background: var(--surface-2); border-radius: var(--r);
   border: 1px solid var(--border); overflow: hidden;
 }
-.price-summary__item { flex: 1; padding: 10px 12px; border-right: 1px solid var(--border); }
+.price-summary__item { flex: 1; padding: 12px 14px; border-right: 1px solid var(--border); }
 .price-summary__item:last-child { border-right: none; }
 .price-summary__label {
   font-size: 0.6rem; font-weight: 800; color: var(--ink-4);
-  text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;
+  text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;
 }
-.price-summary__val { font-size: 0.9375rem; font-weight: 800; color: var(--ink); }
-
+.price-summary__val { font-size: 1rem; font-weight: 800; color: var(--ink); }
 .price-history { padding: 0 20px 14px; }
 .price-row {
   display: flex; align-items: center; gap: 10px;
-  padding: 9px 0; border-bottom: 1px solid var(--border);
+  padding: 10px 0; border-bottom: 1px solid var(--border);
 }
 .price-row:last-child { border-bottom: none; }
 .price-main { font-size: 0.9rem; font-weight: 800; min-width: 54px; }
@@ -317,7 +406,38 @@
 .price-store { font-size: 0.8125rem; color: var(--ink-2); flex: 1; font-weight: 500; }
 .price-date { font-size: 0.7rem; color: var(--ink-4); white-space: nowrap; }
 .price-note { font-size: 0.7rem; color: var(--ink-3); font-style: italic; }
-.drawer-footer { padding: 12px 20px; border-top: 1px solid var(--border); flex-shrink: 0; }
+.price-add-wrap { padding: 0 20px 14px; }
+
+/* ── BOTTOM BAR (azioni persistenti) ────────────── */
+.drawer-bottombar {
+  flex-shrink: 0;
+  display: flex; gap: 10px; padding: 12px 20px;
+  background: var(--surface); border-top: 1px solid var(--border);
+  box-shadow: 0 -2px 12px rgba(38,70,83,0.08);
+}
+.drawer-bottombar__edit,
+.drawer-bottombar__delete {
+  flex: 1; height: 44px; border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 700; font-size: 0.875rem; cursor: pointer;
+  transition: all .14s;
+}
+.drawer-bottombar__edit svg,
+.drawer-bottombar__delete svg { width: 16px; height: 16px; }
+.drawer-bottombar__edit {
+  background: var(--surface-2); color: var(--ink-2);
+  border: 1.5px solid var(--border);
+}
+.drawer-bottombar__edit:hover {
+  background: var(--surface-3); border-color: var(--border-mid);
+}
+.drawer-bottombar__delete {
+  background: var(--red-pale); color: var(--red);
+  border: 1.5px solid var(--red-soft);
+}
+.drawer-bottombar__delete:hover {
+  background: var(--red); color: #fff; border-color: var(--red);
+}
 
 /* ── Categoria inline nel modal ─────────────────── */
 .cat-inline-row { display: flex; gap: 8px; align-items: flex-end; }
@@ -365,7 +485,13 @@
   /* Drawer full screen su mobile */
   .drawer { max-width: 100%; }
   .drawer-header { padding: 16px 16px 12px; }
-  .detail-section { padding: 14px 16px; }
+  .qty-hero { padding: 20px 16px 14px; }
+  .qty-hero__btn { width: 48px; height: 48px; }
+  .qty-hero__value { font-size: 2.5rem; }
+  .stock-status { margin: 0 16px 14px; }
+  .detail-card { margin: 0 16px 12px; }
+  .price-summary { margin: 16px 16px 12px; }
   .price-history { padding: 0 16px 12px; }
-  .price-summary { margin: 0 16px 10px; }
+  .price-add-wrap { padding: 0 16px 12px; }
+  .drawer-bottombar { padding: 12px 16px 20px; }
 }

@@ -172,18 +172,17 @@ function openDrawer(itemId) {
   document.getElementById('drawer-subtitle').textContent =
     `${cat ? cat.nome : 'Senza categoria'}${item.posizione_casa ? ' · ' + item.posizione_casa : ''}`;
 
-  document.getElementById('qty-display').textContent = roundQty(item.quantita);
-  document.getElementById('qty-unit').textContent    = item.unita_misura;
-  document.getElementById('detail-soglia').textContent = fmtQty(item.soglia_minima, item.unita_misura);
+  updateDrawerQty(item);
+  updateStockStatus(item);
 
   const posEl  = document.getElementById('detail-posizione');
   const noteEl = document.getElementById('detail-note');
   posEl.innerHTML  = item.posizione_casa
-    ? `<div class="detail-field__value">${item.posizione_casa}</div>`
-    : `<div class="detail-field__empty">Non specificata</div>`;
-  noteEl.innerHTML = item.note
-    ? `<div class="detail-field__value">${item.note}</div>`
-    : `<div class="detail-field__empty">Nessuna nota</div>`;
+    ? item.posizione_casa
+    : '<span class="detail-card__body--empty">Non specificata</span>';
+  noteEl.innerHTML  = item.note
+    ? item.note
+    : '<span class="detail-card__body--empty">Nessuna nota</span>';
 
   document.getElementById('drawer-edit').onclick   = () => { closeDrawer(); openEditModal(itemId); };
   document.getElementById('drawer-delete').onclick = () => deleteItem(itemId);
@@ -193,6 +192,50 @@ function openDrawer(itemId) {
   document.getElementById('drawer-overlay').classList.add('open');
   document.getElementById('drawer').classList.add('open');
   loadPrices(itemId);
+}
+
+/* Aggiorna solo la quantità nell'hero (dopo +/-) */
+function updateDrawerQty(item) {
+  document.getElementById('qty-display').textContent = roundQty(item.quantita);
+  document.getElementById('qty-unit').textContent    = item.unita_misura;
+}
+
+/* Aggiorna la barra di stato scorte */
+function updateStockStatus(item) {
+  const qty    = parseFloat(item.quantita) || 0;
+  const soglia = parseFloat(item.soglia_minima) || 0;
+  const unita  = item.unita_misura || 'pz';
+
+  document.getElementById('detail-soglia').textContent = `${roundQty(soglia)} ${unita}`;
+
+  const fillEl = document.getElementById('stock-status__fill');
+  const thrEl  = document.getElementById('stock-status__threshold');
+  const txtEl  = document.getElementById('stock-status__text');
+
+  // Scala: 0-10 per pz/fogli/conf, proporzionale per kg/L (max = soglia*3 o 10)
+  const isBulk = (unita === 'kg' || unita === 'L');
+  const maxVal = isBulk ? Math.max(soglia * 3, qty, 5) : 10;
+  const fillPct = Math.min(100, Math.max(0, (qty / maxVal) * 100));
+  const thrPct = Math.min(100, Math.max(0, (soglia / maxVal) * 100));
+
+  fillEl.style.width = fillPct + '%';
+  thrEl.style.left  = thrPct + '%';
+
+  fillEl.classList.remove('stock-status__fill--low', 'stock-status__fill--mid');
+  txtEl.classList.remove('stock-status__label--ok', 'stock-status__label--low', 'stock-status__label--mid');
+
+  if (qty <= soglia) {
+    fillEl.classList.add('stock-status__fill--low');
+    txtEl.classList.add('stock-status__label--low');
+    txtEl.textContent = `Scorte basse · ${roundQty(qty)}/${roundQty(soglia)} ${unita}`;
+  } else if (qty <= soglia * 1.5) {
+    fillEl.classList.add('stock-status__fill--mid');
+    txtEl.classList.add('stock-status__label--mid');
+    txtEl.textContent = `Scorte medie · ${roundQty(qty)}/${roundQty(soglia)} ${unita}`;
+  } else {
+    txtEl.classList.add('stock-status__label--ok');
+    txtEl.textContent = `Scorte ottimali · ${roundQty(qty)}/${roundQty(soglia)} ${unita}`;
+  }
 }
 
 function closeDrawer() {
@@ -216,12 +259,14 @@ async function adjustQty(delta) {
   const rawQty = parseFloat(item.quantita) + delta * step;
   const newQty = Math.max(0, Math.round(rawQty * 100) / 100);
 
-  document.getElementById('qty-display').textContent = roundQty(newQty);
+  // Update ottimistico: aggiorno subito la UI
+  item.quantita = newQty;
+  updateDrawerQty(item);
+  updateStockStatus(item);
 
   const { error } = await apiUpdateItem(item.id, { quantita: newQty });
   if (error) { toast('Errore aggiornamento quantità.', 'error'); return; }
 
-  item.quantita = newQty;
   renderSections();
   updateStats();
 }
