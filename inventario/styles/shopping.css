@@ -155,10 +155,12 @@
   background: var(--green-pale); color: var(--green);
 }
 
-/* ── Responsive ─────────────────────────────────── */
+/* ── Responsive mobile ───────────────────────────── */
 @media (max-width: 600px) {
-  .shop-item { padding: 12px 13px; gap: 11px; }
   .shop-scoreboard { gap: 10px; }
   .shop-tile { padding: 16px; }
   .shop-tile__value { font-size: 2rem; }
+  .shop-item { padding: 12px 14px; gap: 11px; }
+  /* Confirm bar con più spazio in basso (safe area iOS) */
+  .confirm-bar { padding: 14px 16px 20px; }
 }

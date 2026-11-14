@@ -318,7 +318,10 @@ main { flex: 1; }
 
 /* ── Responsive ─────────────────────────────────── */
 @media (max-width: 600px) {
-  .wrap { padding: 0 14px; }
-  .app-header__inner { padding: 13px 14px; }
+  /* Su mobile: nessun max-width, nessun frame grigio, padding ridotto */
+  body { background: var(--surface); }
+  .wrap { max-width: 100%; padding: 0 14px; }
+  .app-header__inner { max-width: 100%; padding: 13px 14px; }
+  .app-footer { padding: 10px 14px; }
   .form-row { grid-template-columns: 1fr; }
 }

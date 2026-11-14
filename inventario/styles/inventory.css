@@ -342,7 +342,7 @@
 .color-opt:hover { transform: scale(1.15); }
 .color-opt.selected { border-color: var(--ink); transform: scale(1.1); }
 
-/* ── Responsive ─────────────────────────────────── */
+/* ── Responsive mobile ───────────────────────────── */
 @media (max-width: 600px) {
   .scoreboard { gap: 10px; }
   .score-tile { padding: 16px; }
@@ -350,11 +350,12 @@
   .item-row { padding: 10px 14px; }
   .cat-header { padding: 11px 14px; }
   .cat-footer { padding: 8px 14px; }
+  /* Evita zoom automatico iOS su input/select */
+  .search-input, .select-filter, .form-input, .form-select, .form-textarea { font-size: 1rem; }
+  /* Drawer full screen su mobile */
+  .drawer { max-width: 100%; }
+  .drawer-header { padding: 16px 16px 12px; }
   .detail-section { padding: 14px 16px; }
   .price-history { padding: 0 16px 12px; }
   .price-summary { margin: 0 16px 10px; }
-  .drawer-header { padding: 16px 16px 12px; }
-  .drawer-footer { padding: 10px 16px; }
-  .drawer { max-width: 100%; }
-  .mini-stats { margin-top: 8px; }
 }
