@@ -254,18 +254,18 @@ mark.search-mark {
   color: var(--ink-2); margin-top: 10px; line-height: 1.6;
 }
 
-/* ===================== VIEW DARK (Mangiare + Valuta) ===================== */
+/* ===================== VIEW TINTED (Mangiare + Valuta) ===================== */
 .view--dark {
-  background: #3D3530;
-  color: var(--bg);
-  --accent-local: #E8907E;
+  background: var(--accent-bg);
+  color: var(--ink);
+  --accent-local: var(--accent);
 }
-.view--dark .section-head { border-bottom-color: rgba(240,237,232,0.12); }
-.view--dark .section-kicker { color: var(--accent-local, #E8907E); }
-.view--dark .section-title { color: var(--bg); }
-.view--dark .section-title em { color: rgba(240,237,232,0.5); }
-.view--dark .section-sub { color: rgba(240,237,232,0.6); }
-body.dark .view--dark { background: #0E0C0A; color: var(--dark-ink); }
+.view--dark .section-head { border-bottom-color: var(--rule); }
+.view--dark .section-kicker { color: var(--accent); }
+.view--dark .section-title { color: var(--ink); }
+.view--dark .section-title em { color: var(--ink-2); }
+.view--dark .section-sub { color: var(--ink-2); }
+body.dark .view--dark { background: rgba(184,74,57,0.12); color: var(--dark-ink); }
 body.dark .view--dark .section-title { color: var(--dark-ink); }
 body.dark .view--dark .section-sub { color: var(--dark-ink-2); }
 
@@ -364,40 +364,40 @@ body.food-only .tl-slot:not(.tl-slot--food) { display: none; }
 /* ===================== FOODS ===================== */
 .foods {
   padding: 0 var(--gutter);
-  border-top: 1px solid rgba(240,237,232,0.12);
+  border-top: 1px solid var(--rule);
 }
 .food {
   padding: 22px 0 20px;
-  border-bottom: 1px solid rgba(240,237,232,0.12);
+  border-bottom: 1px solid var(--rule);
 }
 .food:last-child { border-bottom: none; }
 .food__n {
   font-family: var(--mono); font-size: 10px; font-weight: 700;
-  letter-spacing: 0.18em; color: rgba(240,237,232,0.4);
+  letter-spacing: 0.18em; color: var(--ink-2);
   display: block; margin-bottom: 6px;
 }
 .food h3 {
   font-family: var(--serif); font-weight: 800;
   font-size: clamp(24px, 8vw, 36px);
   letter-spacing: -0.03em; line-height: 1;
-  color: var(--bg); margin-bottom: 10px;
+  color: var(--ink); margin-bottom: 10px;
   font-optical-sizing: auto;
 }
 .food p {
   font-size: 14px; line-height: 1.65;
-  color: rgba(240,237,232,0.75); margin-bottom: 6px;
+  color: var(--ink-2); margin-bottom: 6px;
 }
-.food p i { font-style: italic; color: rgba(240,237,232,0.55); }
+.food p i { font-style: italic; color: var(--ink-2); }
 .food__where {
   font-family: var(--mono); font-size: 11px;
   letter-spacing: 0.1em; text-transform: uppercase;
-  color: #E8907E;
-  border-top: 1px dashed rgba(240,237,232,0.2);
+  color: var(--accent);
+  border-top: 1px dashed var(--rule);
   padding-top: 8px; margin-top: 10px !important;
 }
 body.dark .food h3 { color: var(--dark-ink); }
 body.dark .food p { color: var(--dark-ink-2); }
-body.dark .food { border-bottom-color: rgba(240,237,232,0.08); }
+body.dark .food { border-bottom-color: var(--dark-rule); }
 
 /* ===================== AIRPORT ===================== */
 .airport {
@@ -471,31 +471,31 @@ body.dark .ticket__how li { color: var(--dark-ink); }
 body.dark .ticket__price-row span { color: var(--dark-ink-2); }
 
 /* ===================== CONVERTER ===================== */
-.conv { margin: 0 var(--gutter); border: 1px solid rgba(240,237,232,0.2); }
-.conv__row { padding: 16px 20px; border-bottom: 1px solid rgba(240,237,232,0.1); }
+.conv { margin: 0 var(--gutter); border: 1px solid var(--rule-solid); }
+.conv__row { padding: 16px 20px; border-bottom: 1px solid var(--rule); }
 .conv__row:last-of-type { border-bottom: none; }
 .conv__row label {
   display: block; font-family: var(--mono);
   font-size: 10px; font-weight: 700;
   letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgba(240,237,232,0.5); margin-bottom: 6px;
+  color: var(--ink-2); margin-bottom: 6px;
 }
 .conv__field { display: flex; align-items: center; gap: 12px; }
 .conv__field input {
   flex: 1; min-width: 0; border: none;
   background: transparent; font-family: var(--serif);
   font-weight: 800; font-size: clamp(32px, 11vw, 50px);
-  letter-spacing: -0.03em; color: var(--bg);
+  letter-spacing: -0.03em; color: var(--ink);
   outline: none; padding: 0; font-optical-sizing: auto;
 }
-.conv__field input::placeholder { color: rgba(240,237,232,0.2); font-weight: 300; }
+.conv__field input::placeholder { color: var(--rule); font-weight: 300; }
 .conv__cur {
   font-family: var(--mono); font-size: 13px;
   font-weight: 700; letter-spacing: 0.1em;
-  color: rgba(240,237,232,0.5); flex-shrink: 0;
+  color: var(--ink-2); flex-shrink: 0;
 }
-body.dark .conv { border-color: rgba(240,237,232,0.1); }
-body.dark .conv__row { border-bottom-color: rgba(240,237,232,0.08); }
+body.dark .conv { border-color: var(--dark-rule); }
+body.dark .conv__row { border-bottom-color: var(--dark-rule); }
 body.dark .conv__field input { color: var(--dark-ink); }
 body.dark .conv__cur { color: var(--dark-ink-2); }
 body.dark .conv__row label { color: var(--dark-ink-2); }
@@ -504,25 +504,25 @@ body.dark .conv__row label { color: var(--dark-ink-2); }
 .conv-refs {
   margin: 24px var(--gutter) 0;
   padding-top: 20px;
-  border-top: 1px solid rgba(240,237,232,0.15);
+  border-top: 1px solid var(--rule);
   padding-bottom: 24px;
 }
 .conv-refs__title {
   font-family: var(--mono); font-size: 10px; font-weight: 700;
   letter-spacing: 0.16em; text-transform: uppercase;
-  color: rgba(240,237,232,0.4); margin-bottom: 12px;
+  color: var(--ink-2); margin-bottom: 12px;
 }
 .conv-ref {
   display: flex; justify-content: space-between; align-items: baseline;
-  padding: 9px 0; border-bottom: 1px solid rgba(240,237,232,0.08);
-  font-size: 14px; color: rgba(240,237,232,0.7);
+  padding: 9px 0; border-bottom: 1px solid var(--rule);
+  font-size: 14px; color: var(--ink-2);
 }
 .conv-ref:last-child { border-bottom: none; }
 .conv-ref span { font-family: var(--sans); }
 .conv-ref b {
   font-family: var(--serif); font-weight: 800;
   font-size: 17px; letter-spacing: -0.02em;
-  color: var(--bg); font-optical-sizing: auto;
+  color: var(--ink); font-optical-sizing: auto;
 }
 body.dark .conv-ref { color: var(--dark-ink-2); }
 body.dark .conv-ref b { color: var(--dark-ink); }

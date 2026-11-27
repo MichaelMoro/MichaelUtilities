@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  const RATE = 4.41;
+  const RATE = 4.47;
   const STORAGE_THEME = 'cracovia.theme';
   const STORAGE_VIEW  = 'cracovia.view';
 
