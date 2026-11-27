@@ -3,272 +3,382 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#3B2418" />
+    <meta name="theme-color" content="#F6F4EF" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Cracovia — 29 nov / 1 dic</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- ============================ MASTHEAD ============================ -->
+
+
+    <!-- ===================== MASTHEAD ===================== -->
     <header class="masthead">
-      <div class="masthead__bar">
-        <span class="masthead__issue">VOL. 01 · N° 29</span>
+      <div class="masthead__meta">
+        <dl class="masthead__specs">
+          <div class="masthead__spec"><dt>Base</dt><dd>Zacisze 4</dd></div>
+          <div class="masthead__spec"><dt>Date</dt><dd>29.11 — 01.12</dd></div>
+          <div class="masthead__spec"><dt>Durata</dt><dd>3 giorni</dd></div>
+
+        </dl>
         <button class="theme-toggle" id="themeToggle" aria-label="Cambia tema">
-          <span class="theme-toggle__sun" aria-hidden="true">DAY</span>
-          <span class="theme-toggle__moon" aria-hidden="true">NIGHT</span>
+          <span class="theme-toggle__sun" aria-hidden="true">☀</span>
+          <span class="theme-toggle__moon" aria-hidden="true">☾</span>
         </button>
       </div>
-
       <div class="masthead__hero">
-        <p class="masthead__eyebrow">29.11 — 01.12</p>
-        <h1 class="masthead__title">
-          Kraków
-        </h1>
+        <h1 class="masthead__title">Kraków</h1>
 
       </div>
-
-      <a class="masthead__stamp" href="https://www.google.com/maps/search/?api=1&query=Zacisze+4+Krakow" target="_blank" rel="noopener">
-        <span>ALLOGGIO</span>
-        <span class="masthead__addr">via Zacisze 4 →</span>
+      <a class="masthead__home-link" href="https://www.google.com/maps/search/?api=1&query=Zacisze+4+Krakow" target="_blank" rel="noopener">
+        <span class="masthead__home-label">Alloggio</span>
+        <span class="masthead__home-addr">Zacisze 4 — 2 min dal Planty →</span>
       </a>
     </header>
 
-    <!-- ============================ SEARCH ============================ -->
-    <div class="search">
+    <!-- ===================== STICKY CONTROLS ===================== -->
+    <div class="controls" id="controls">
+      <!-- Tabs giorni + toggle cibo -->
+      <div class="controls__inner">
+        <nav class="daynav" id="dayNav" aria-label="Giorni">
+          <button class="daynav__chip is-active" data-day="all">Tutti</button>
+          <button class="daynav__chip" data-day="29">Dom G1</button>
+          <button class="daynav__chip" data-day="30">Lun G2</button>
+          <button class="daynav__chip" data-day="1">Mar G3</button>
+        </nav>
+
+      </div>
+    </div>
+
+    <!-- ===================== SEARCH ===================== -->
+    <div class="search" id="searchBar">
       <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
       </svg>
-      <input type="text" id="searchInput" class="search__input" placeholder="cerca un piatto, un luogo, un ristorante" autocomplete="off" />
+      <input type="text" id="searchInput" class="search__input" placeholder="cerca un luogo, un piatto, un ristorante" autocomplete="off" />
       <button class="search__clear" id="searchClear" aria-label="Cancella">✕</button>
     </div>
     <p class="search__results" id="searchResults"></p>
 
-    <!-- ============================ AIRPORT ============================ -->
-    <section class="block view" id="aeroporto" data-view="trasferimenti">
-      <div class="block__kicker">TRASFERIMENTI</div>
-      <h2 class="block__title">Aeroporto <span class="amp">&</span> Centro</h2>
+    <!-- ===================== ITINERARIO ===================== -->
+    <section class="view is-current" id="itinerario" data-view="itinerario">
+
+      <!-- GIORNO 29 -->
+      <article class="day" data-day="29" id="day-29">
+        <div class="day__label">
+          <span class="day__num">29</span><span class="day__dow">Dom</span>
+        </div>
+        <h2 class="day__title">Città Vecchia &amp; cortili nascosti</h2>
+
+        <div class="timeline">
+
+          <div class="tl-slot" data-food="false" data-id="d29-pm1">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">14:30</span>
+
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Planty+Park+Krakow" target="_blank" rel="noopener"><b>Parco Planty</b> →</a> esci da Zacisze 4 e attraversa i giardini che circondano il centro storico — l'anello verde sorge dove un tempo c'erano le mura difensive. Il modo migliore per entrare in città lontano dal traffico.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot" data-food="false" data-id="d29-pm2">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">15:00</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Rynek+Glowny+Krakow" target="_blank" rel="noopener"><b>Rynek Główny</b> →</a> la piazza medievale più grande d'Europa. <b>Sukiennice</b> (Mercato dei Tessuti), la <b>Torre del Municipio</b> e le torri asimmetriche della <b>Basilica di Santa Maria</b>. All'ora esatta ascolta l'<em>Hejnal</em> — la melodia di tromba che si interrompe in memoria di una sentinella medievale.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot tl-slot--food" data-food="true" data-id="d29-snack">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time tl-slot__time--food">Snack</span>
+            </div>
+            <div class="tl-slot__content">
+              <p>Un <b>Obwarzanek Krakowski</b> dai carretti blu agli angoli della piazza: l'anello intrecciato bollito con semi di papavero, sesamo o sale. Pochi zloty, simbolo della città.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot" data-food="false" data-id="d29-pm3">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">16:30</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Collegium+Maius+Krakow" target="_blank" rel="noopener"><b>Collegium Maius</b> →</a> (ul. Jagiellońska): entra liberamente nel cortile dell'università più antica della Polonia, dove studiò Copernico. Chiostro gotico, pozzo centrale e orologio astronomico — silenzio irreale a due passi dalla folla.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=ulica+Kanonicza+Krakow" target="_blank" rel="noopener"><b>Via Kanonicza</b> →</a> la strada acciottolata più fotogenica di Cracovia, con palazzi rinascimentali dai portali scolpiti. Conduce ai piedi del Castello.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot tl-slot--food" data-food="true" data-id="d29-cena">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time tl-slot__time--food">19:00</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Bar+Mleczny+Pod+Temida+Krakow" target="_blank" rel="noopener"><b>Bar Mleczny Pod Temida</b> →</a> ul. Grodzka 43. Storica tavola calda, cucina polacca abbondante a prezzi irrisori. Ordina <b>Pierogi Ruskie</b> (patate, formaggio, cipolla) o <b>Żurek</b> (zuppa di segale con salsiccia e uovo sodo).</p>
+              <p class="tl-slot__note">Rientra per la Rynek Główny illuminata, poi per la piccola Mały Rynek sul retro della Basilica di Santa Maria.</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- GIORNO 30 -->
+      <article class="day" data-day="30" id="day-30">
+        <div class="day__label">
+          <span class="day__num">30</span><span class="day__dow">Lun</span>
+        </div>
+        <h2 class="day__title">Wawel, Vistola &amp; Kazimierz</h2>
+
+        <div class="timeline">
+
+          <div class="tl-slot" data-food="false" data-id="d30-mat1">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">09:30</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Wawel+Castle+Krakow" target="_blank" rel="noopener"><b>Collina del Wawel</b> →</a> ~20 min a piedi da Zacisze 4 attraverso il Planty. Accesso gratuito al <b>Cortile d'Onore rinascimentale</b>. Passeggia tra gli esterni della Cattedrale e affacciati dai bastioni sulla Vistola.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Smok+Wawelski+Krakow" target="_blank" rel="noopener"><b>Smok Wawelski</b> →</a> la statua metallica del drago leggendario ai piedi della collina: sputa fuoco vero ogni pochi minuti.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Bulwary+Wislane+Krakow" target="_blank" rel="noopener"><b>Bulwary Wiślane</b> →</a> viali alberati sul lungofiume fino al ponte pedonale.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot tl-slot--food" data-food="true" data-id="d30-pranzo">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time tl-slot__time--food">13:00</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Bar+Mleczny+Poludniowy+Krakow" target="_blank" rel="noopener"><b>Bar Mleczny Południowy</b> →</a> ul. Krakowska 27. Oppure <a class="pl" href="https://www.google.com/maps/search/?api=1&query=Plac+Nowy+Krakow" target="_blank" rel="noopener"><b>Plac Nowy</b> →</a> per le <b>Zapiekanki</b> — baguette croccanti con funghi, formaggio e ketchup. La finestra storica si chiama <em>Endzior</em>.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot" data-food="false" data-id="d30-pm1">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">14:00</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=ulica+Szeroka+Krakow" target="_blank" rel="noopener"><b>Via Szeroka</b> →</a> il cuore dell'antico quartiere ebraico, circondata da sinagoghe e ristoranti storici.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=ulica+Jozefa+12+Krakow" target="_blank" rel="noopener"><b>ul. Józefa 12</b> →</a> il cortile famoso come set di <em>Schindler's List</em> — scale in legno e ballatoi intatti.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Kladka+Ojca+Bernatka+Krakow" target="_blank" rel="noopener"><b>Kładka Ojca Bernatka</b> →</a> la passerella ciclo-pedonale decorata con sculture acrobatiche sui cavi d'acciaio.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Plac+Bohaterow+Getta+Krakow" target="_blank" rel="noopener"><b>Plac Bohaterów Getta</b> →</a> il memoriale di sedie vuote in bronzo e ghisa — l'ex ghetto di Podgórze.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot tl-slot--food" data-food="true" data-id="d30-cena">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time tl-slot__time--food">19:00</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Przystanek+Pierogarnia+Krakow" target="_blank" rel="noopener"><b>Przystanek Pierogarnia</b> →</a> ul. Bonerowska 14: pierogi creativi in un ambiente rustico. Oppure <a class="pl" href="https://www.google.com/maps/search/?api=1&query=Kuchnia+u+Doroty+Krakow" target="_blank" rel="noopener"><b>Kuchnia u Doroty</b> →</a> (ul. Augustiańska 4) per i classici abbondanti.</p>
+              <p class="tl-slot__note">Rientro verso Zacisze 4 tagliando per il lato est del Parco Planty (~20–25 min).</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- GIORNO 1 -->
+      <article class="day" data-day="1" id="day-1">
+        <div class="day__label">
+          <span class="day__num">01</span><span class="day__dow">Mar</span>
+        </div>
+        <h2 class="day__title">Mura medievali &amp; mercato locale</h2>
+
+        <div class="timeline">
+
+          <div class="tl-slot" data-food="false" data-id="d01-mat1">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">09:30</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Barbican+Krakow" target="_blank" rel="noopener"><b>Barbacane</b> →</a> in 3 minuti da Zacisze 4 — uno degli avamposti medievali meglio conservati d'Europa, con fossato e torrette in mattoni rossi.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Brama+Florianska+Krakow" target="_blank" rel="noopener"><b>Porta di San Floriano (Brama Floriańska)</b> →</a> l'unica porta sopravvissuta alla demolizione delle mura, spesso con pittori locali che espongono quadri lungo le pietre.</p>
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Plac+Jana+Matejki+Krakow" target="_blank" rel="noopener"><b>Plac Jana Matejki</b> →</a> dominata dal Memoriale della Battaglia di Grunwald.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot" data-food="false" data-id="d01-kleparz">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">10:30</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Stary+Kleparz+Krakow" target="_blank" rel="noopener"><b>Stary Kleparz</b> →</a> il mercato più antico di Cracovia, a 4 minuti da Zacisze 4. <b>Oscypek</b> grigliato con marmellata di mirtilli, pane fresco, <b>Sernik</b> (torta al formaggio) e <b>Pączki</b> (bomboloni di confettura di rose).</p>
+            </div>
+          </div>
+
+          <div class="tl-slot tl-slot--food" data-food="true" data-id="d01-pranzo">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time tl-slot__time--food">12:30</span>
+            </div>
+            <div class="tl-slot__content">
+              <p><a class="pl" href="https://www.google.com/maps/search/?api=1&query=Bar+Mleczny+Gornik+Krakow" target="_blank" rel="noopener"><b>Bar Mleczny Górnik</b> →</a> ul. Czysta 1. Oppure <a class="pl" href="https://www.google.com/maps/search/?api=1&query=Bar+Mleczny+Flisak+Krakow" target="_blank" rel="noopener"><b>Bar Mleczny Flisak</b> →</a> (ul. Kościuszki 1). In zona stazione: <a class="pl" href="https://www.google.com/maps/search/?api=1&query=Gospoda+Koko+Krakow" target="_blank" rel="noopener"><b>Gospoda Koko</b> →</a> ul. Gołębia 8, pasto completo a prezzo fisso.</p>
+            </div>
+          </div>
+
+          <div class="tl-slot" data-food="false" data-id="d01-partenza">
+            <div class="tl-slot__meta">
+              <span class="tl-slot__time">14:00</span>
+            </div>
+            <div class="tl-slot__content">
+              <p>Rientro a Zacisze 4 per i bagagli. Ultimo acquisto al Stary Kleparz: <b>Piernik</b> (biscotti speziati) da portare a casa. <a class="pl" href="https://www.google.com/maps/search/?api=1&query=Krakow+Glowny+station" target="_blank" rel="noopener"><b>Stazione Kraków Główny</b> →</a>, treno delle <b>13:00–14:00</b> verso l'aeroporto.</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ===================== MANGIARE ===================== -->
+    <section class="view view--dark" id="cibi" data-view="mangiare">
+      <div class="section-head">
+        <span class="section-kicker">Mangiare</span>
+        <h2 class="section-title">Cinque cose <em>imperdibili</em></h2>
+      </div>
+
+      <div class="foods">
+        <article class="food">
+          <span class="food__n">01</span>
+          <h3>Obwarzanek</h3>
+          <p>Ciambella di pane intrecciata, bollita, con semi di papavero, sesamo o sale grosso. Simbolo di Cracovia e snack da passeggio per eccellenza.</p>
+          <p class="food__where">Carretti blu · angoli di Rynek Główny</p>
+        </article>
+        <article class="food">
+          <span class="food__n">02</span>
+          <h3>Żurek</h3>
+          <p>Zuppa acida di farina di segale fermentata con salsiccia bianca, uovo sodo e maggiorana. Servita nella pagnotta scavata.</p>
+          <p class="food__where">Bar Mleczny Pod Temida · ul. Grodzka 43</p>
+        </article>
+        <article class="food">
+          <span class="food__n">03</span>
+          <h3>Pierogi Ruskie</h3>
+          <p>Ravioli ripieni di patate, formaggio fresco e cipolla soffritta. La versione "ruskie" è la classica; esistono anche di carne, o dolci con frutta.</p>
+          <p class="food__where">Przystanek Pierogarnia · ul. Bonerowska 14</p>
+        </article>
+        <article class="food">
+          <span class="food__n">04</span>
+          <h3>Zapiekanka</h3>
+          <p>Mezza baguette croccante al forno con funghi, formaggio fuso e ketchup. La "pizza-baguette" di Cracovia: da Endzior, chiosco storico nella rotonda.</p>
+          <p class="food__where">Rotonda di Plac Nowy · Kazimierz</p>
+        </article>
+        <article class="food">
+          <span class="food__n">05</span>
+          <h3>Oscypek grigliato</h3>
+          <p>Formaggio di pecora affumicato di montagna, servito grigliato con marmellata di mirtilli rossi. Al mercato Stary Kleparz lo trovi intero o a fette.</p>
+          <p class="food__where">Stary Kleparz · mattina del martedì</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== TRASFERIMENTI ===================== -->
+    <section class="view" id="aeroporto" data-view="trasferimenti">
+      <div class="section-head">
+        <span class="section-kicker">Trasferimenti</span>
+        <h2 class="section-title">Aeroporto &amp; Centro</h2>
+        <p class="section-sub">Treno regionale da Kraków Lotnisko (LOT) a Kraków Główny: 17–20 minuti. Poi 5–7 minuti a piedi fino a Zacisze 4.</p>
+      </div>
+
       <div class="airport">
         <article class="airport__card airport__card--andata">
-          <div class="airport__tag">ANDATA · DOM 29</div>
-          <h3>LOT → GŁÓWNY</h3>
+          <div class="airport__tag">Andata · Dom 29</div>
+          <h3>LOT → Główny</h3>
           <ul>
             <li>Partenza <b>08:20</b></li>
             <li>Atterraggio <b>10:05</b></li>
             <li>Treno regionale <i>17–20 min</i></li>
-            <li>Poi 5–7 min a piedi → Zacisze 4</li>
+            <li>5–7 min a piedi → Zacisze 4</li>
           </ul>
         </article>
         <article class="airport__card airport__card--ritorno">
-          <div class="airport__tag">RITORNO · MAR 01</div>
-          <h3>GŁÓWNY → LOT</h3>
+          <div class="airport__tag">Ritorno · Mar 01</div>
+          <h3>Główny → LOT</h3>
           <ul>
-            <li>Partenza volo <b>15:00</b></li>
+            <li>Volo alle <b>15:00</b></li>
             <li>Atterraggio <b>16:55</b></li>
             <li>Treni ogni <i>~30 min</i></li>
-            <li>Percorso inverso Zacisze 4 → Lotnisko</li>
+            <li>Percorso inverso da Zacisze 4</li>
           </ul>
         </article>
       </div>
 
       <div class="ticket">
         <div class="ticket__price">
-          <span class="ticket__tag">BIGLIETTO TRENO · ANDATA/RITORNO</span>
-          <b>17 PLN</b><span>~ 4 €</span>
+          <span class="ticket__tag">Biglietto treno · A/R</span>
+          <div class="ticket__price-row"><b>17 PLN</b><span>~ 4 €</span></div>
         </div>
         <ol class="ticket__how">
-          <li>Macchinette in aeroporto/stazione</li>
+          <li>Macchinette in aeroporto o stazione</li>
           <li>App Koleje Małopolskie o Jakdojade</li>
-          <li>A bordo treno (capotreno, meglio prima)</li>
+          <li>A bordo dal capotreno (meglio prima)</li>
         </ol>
       </div>
     </section>
 
-    <!-- ============================ CONVERTER ============================ -->
-    <section class="block block--accent view" id="convertitore" data-view="valuta">
-      <h2 class="block__title block__title--on-accent">PLN ↔ EUR</h2>
-      <p class="block__sub block__sub--on-accent">Tasso fisso · 1 € = 4,41 PLN</p>
+    <!-- ===================== VALUTA ===================== -->
+    <section class="view view--dark" id="convertitore" data-view="valuta">
+      <div class="section-head">
+        <span class="section-kicker">Valuta</span>
+        <h2 class="section-title">PLN ↔ EUR</h2>
+        <p class="section-sub">Tasso fisso · 1 € = 4,41 PLN</p>
+      </div>
 
       <div class="conv">
         <div class="conv__row">
-          <label for="plnInput">ZLOTY</label>
+          <label for="plnInput">Zloty</label>
           <div class="conv__field">
             <input type="text" id="plnInput" inputmode="decimal" placeholder="0,00" autocomplete="off" />
             <span class="conv__cur">PLN</span>
           </div>
         </div>
         <div class="conv__row">
-          <label for="eurInput">EURO</label>
+          <label for="eurInput">Euro</label>
           <div class="conv__field">
             <input type="text" id="eurInput" inputmode="decimal" placeholder="0,00" autocomplete="off" />
             <span class="conv__cur">€</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ============================ ITINERARIO ============================ -->
-    <section class="block view" id="itinerario" data-view="itinerario">
-      <div class="block__kicker">ITINERARIO</div>
-      <h2 class="block__title">Tre giorni, <em>a piedi</em></h2>
-
-      <!-- DAY NAV (visibile solo in questa vista) -->
-      <nav class="daynav" id="dayNav" aria-label="Giorni">
-        <button class="daynav__chip is-active" data-day="all">TUTTI</button>
-        <button class="daynav__chip" data-day="29"><b>29</b> DOM</button>
-        <button class="daynav__chip" data-day="30"><b>30</b> LUN</button>
-        <button class="daynav__chip" data-day="1"><b>01</b> MAR</button>
-      </nav>
-
-      <!-- GIORNO 29 -->
-      <article class="day" data-day="29" id="day-29">
-        <header class="day__head">
-          <div class="day__num">29<span>DOM</span></div>
-          <h3 class="day__title">Cuore del centro <span class="amp">&</span> mercatini di Natale</h3>
-        </header>
-        <div class="day__body">
-          <div class="slot">
-            <span class="slot__t">MATTINA</span>
-            <p>Check-in a via Zacisze 4. Dal <b>Kraków Barbican</b> e Porta di San Floriano, via Reale fino alla <b>Rynek Główny</b> — piazza medievale più grande d'Europa, con le prime casette in legno.</p>
-          </div>
-          <div class="slot slot--food">
-            <span class="slot__t">PRANZO</span>
-            <p><b>Morskie Oko</b> — taverna montanara, arredi in legno, musica tipica.</p>
-            <p class="tip"><i>pierogi</i> bolliti e grigliati · <i>żurek</i> nella pagnotta scavata</p>
-          </div>
-          <div class="slot">
-            <span class="slot__t">POMERIGGIO</span>
-            <p><b>Sukiennice</b> — il Mercato dei Tessuti, artigianato e ambra. Poi <b>Basilica di Santa Maria</b> con l'altare ligneo di Veit Stoss.</p>
-          </div>
-          <div class="slot slot--food">
-            <span class="slot__t">SERA</span>
-            <p>Con il buio i mercatini danno il meglio: luci calde e alberi illuminati. Passeggia con una tazza di <i>grzane wino</i>.</p>
-            <p class="tip"><i>oscypek</i> piastrato + marmellata di mirtilli · carne alla griglia dai banchi</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- GIORNO 30 -->
-      <article class="day" data-day="30" id="day-30">
-        <header class="day__head">
-          <div class="day__num">30<span>LUN</span></div>
-          <h3 class="day__title">Sulle tracce dei re <span class="amp">&</span> Wawel</h3>
-        </header>
-        <div class="day__body">
-          <div class="slot">
-            <span class="slot__t">MATTINA</span>
-            <p>Sveglia comoda. Collina del <b>Castello del Wawel</b> sopra la Vistola: cortili e Cattedrale. Saluta il <b>Drago del Wawel</b> (sputa fuoco periodicamente).</p>
-          </div>
-          <div class="slot slot--food">
-            <span class="slot__t">PRANZO</span>
-            <p>Una <b>Bar Mleczny</b> — latteria popolare, cibo casalingo a prezzi bassi. Es. <i>Bar Mleczny Centralny</i>.</p>
-            <p class="tip"><i>placki ziemniacze</i> · <i>schabowy</i> con <i>kapusta zasmażana</i></p>
-          </div>
-          <div class="slot">
-            <span class="slot__t">POMERIGGIO</span>
-            <p>Lungo la <b>Vistola</b>, oppure <b>via Grodzka</b> e <b>via Kanonicza</b>. Caffetteria per <i>szarlotka</i> calda e tè speziato.</p>
-          </div>
-          <div class="slot slot--food">
-            <span class="slot__t">SERA</span>
-            <p>Verso <b>Kazimierz</b>, ~15 min a piedi dal Wawel.</p>
-            <p class="tip"><b>Starka · Restaurant & Vodkas</b> — tradizione rivisitata, vodka aromatizzata (prugna, zenzero)</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- GIORNO 1 -->
-      <article class="day" data-day="1" id="day-1">
-        <header class="day__head">
-          <div class="day__num">01<span>MAR</span></div>
-          <h3 class="day__title">Kazimierz <span class="amp">&</span> ultimi acquisti</h3>
-        </header>
-        <div class="day__body">
-          <div class="slot">
-            <span class="slot__t">MATTINA</span>
-            <p><b>Kazimierz</b> alla luce del giorno: quartiere bohémien, sinagoghe, cortili nascosti, librerie, murales. Cuore pulsante: <b>plac Nowy</b>.</p>
-          </div>
-          <div class="slot slot--food">
-            <span class="slot__t">PRANZO</span>
-            <p>Su plac Nowy, regina dello street food: la <b>zapiekanka</b> — baguette tostata, funghi, formaggio filante, ingredienti a scelta. Chioschi storici nella struttura circolare.</p>
-          </div>
-          <div class="slot">
-            <span class="slot__t">POMERIGGIO</span>
-            <p>Rientro a Zacisze 4 per i bagagli. Ultimo salto ai mercatini per <i>piernik</i> (biscotti speziati) da portare a casa. Stazione, <b>treno delle 15:00</b>.</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============================ CIBI ============================ -->
-    <section class="block block--accent block--invert view" id="cibi" data-view="mangiare">
-      <div class="block__kicker block__kicker--on-accent">MANGIARE</div>
-      <h2 class="block__title block__title--on-accent">Cinque cose <em>imperdibili</em></h2>
-
-      <div class="foods">
-        <article class="food">
-          <span class="food__n">01</span>
-          <h3>Obwarzanek</h3>
-          <p>Ciambella di pane intrecciata, bollita, sale e semi di papavero o sesamo. Simbolo di Cracovia.</p>
-          <p class="food__where">Bancarelle blu sparse per il centro</p>
-        </article>
-        <article class="food">
-          <span class="food__n">02</span>
-          <h3>Żurek</h3>
-          <p>Zuppa acida di farina di segale fermentata, salsiccia bianca, uovo, maggiorana. In pagnotta.</p>
-          <p class="food__where">Morskie Oko · ristoranti tipici</p>
-        </article>
-        <article class="food">
-          <span class="food__n">03</span>
-          <h3>Pierogi</h3>
-          <p>Ravioli polacchi: <i>Ruskie</i> (patate e formaggio), carne, o dolci con frutta.</p>
-          <p class="food__where">Centro storico · Pierogarnie</p>
-        </article>
-        <article class="food">
-          <span class="food__n">04</span>
-          <h3>Zapiekanka</h3>
-          <p>La "pizza-baguette": croccante fuori, filante dentro, funghi e formaggio.</p>
-          <p class="food__where">Rotonda di plac Nowy, Kazimierz</p>
-        </article>
-        <article class="food">
-          <span class="food__n">05</span>
-          <h3>Grzane Wino <span class="amp">&</span> Oscypek</h3>
-          <p>Vino caldo speziato con arance e chiodi di garofano, e formaggio di pecora affumicato grigliato con mirtilli.</p>
-          <p class="food__where">Casette dei mercatini, Rynek Główny</p>
-        </article>
+      <div class="conv-refs">
+        <p class="conv-refs__title">Prezzi di riferimento</p>
+        <div class="conv-ref"><span>Obwarzanek</span><b>2–3 PLN</b></div>
+        <div class="conv-ref"><span>Zapiekanka</span><b>12–18 PLN</b></div>
+        <div class="conv-ref"><span>Pierogi (porzione)</span><b>18–28 PLN</b></div>
+        <div class="conv-ref"><span>Żurek nella pagnotta</span><b>18–24 PLN</b></div>
+        <div class="conv-ref"><span>Bar Mleczny (pasto)</span><b>20–35 PLN</b></div>
+        <div class="conv-ref"><span>Treno aeroporto A/R</span><b>17 PLN</b></div>
       </div>
     </section>
 
-    <!-- ============================ TABBAR (bottom nav) ============================ -->
+    <!-- ===================== TABBAR ===================== -->
     <nav class="tabbar" id="tabbar" aria-label="Viste">
       <button class="tabbar__btn is-active" data-target="itinerario" type="button">
-        <span class="tabbar__n">01</span>
-        <span class="tabbar__label">Itinerario</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        <span>Itinerario</span>
       </button>
       <button class="tabbar__btn" data-target="mangiare" type="button">
-        <span class="tabbar__n">02</span>
-        <span class="tabbar__label">Mangiare</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v10m0 0a4 4 0 100 8 4 4 0 000-8zm-6-7v4a2 2 0 002 2h8a2 2 0 002-2V6"/></svg>
+        <span>Mangiare</span>
       </button>
       <button class="tabbar__btn" data-target="trasferimenti" type="button">
-        <span class="tabbar__n">03</span>
-        <span class="tabbar__label">Trasferimenti</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        <span>Treno</span>
       </button>
       <button class="tabbar__btn" data-target="valuta" type="button">
-        <span class="tabbar__n">04</span>
-        <span class="tabbar__label">Valuta</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 00-5 2.19V12m5 2.81a3 3 0 01-5-2.19V12m0 0h5"/></svg>
+        <span>Valuta</span>
       </button>
     </nav>
 
-    <!-- ============================ COLOPHON ============================ -->
+
+    <!-- ===================== COLOPHON ===================== -->
     <footer class="colophon">
-      <p class="colophon__mark">— ❄ —</p>
-      <p class="colophon__text">
-        <b>KRAKÓW</b> · 29 NOV — 01 DIC · BUON VIAGGIO
-      </p>
+      <p class="colophon__text">Kraków · 29 Nov — 01 Dic · Buon viaggio</p>
       <p class="colophon__meta">Stampato per Michael · Edizione n. 01</p>
     </footer>
 
