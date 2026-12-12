@@ -176,7 +176,8 @@
         }
         .grid .app-card:nth-child(1) { grid-column: span 2; }  /* Fuerteventura large */
         .grid .app-card:nth-child(3) { grid-column: span 1; }  /* Cracovia */
-        .grid .app-card:nth-child(4) { grid-column: span 3; }  /* inventario full width */
+        .grid .app-card:nth-child(4) { grid-column: span 2; }  /* inventario */
+        .grid .app-card:nth-child(5) { grid-column: span 1; }  /* eventapp */
 
         .app-card {
             position: relative;
@@ -279,6 +280,7 @@
         .app-card.team-generator .app-icon { background: linear-gradient(135deg, #DDEBFF, #BBD5FF); }
         .app-card.placeholder .app-icon { background: var(--surface-2); }
         .app-card.inventario .app-icon { background: linear-gradient(135deg, #E0F2FE, #BAE6FD); }
+        .app-card.eventapp .app-icon { background: linear-gradient(135deg, #F3E8FF, #DDD6FE); }
 
         .app-card.placeholder {
             border: 1px dashed var(--border-strong);
@@ -316,12 +318,14 @@
             .grid .app-card:nth-child(1) { grid-column: span 2; }
             .grid .app-card:nth-child(3) { grid-column: span 1; }
             .grid .app-card:nth-child(4) { grid-column: span 2; }
+            .grid .app-card:nth-child(5) { grid-column: span 2; }
         }
         @media (max-width: 620px) {
             .grid { grid-template-columns: 1fr; }
             .grid .app-card:nth-child(1),
             .grid .app-card:nth-child(3),
-            .grid .app-card:nth-child(4) { grid-column: span 1; }
+            .grid .app-card:nth-child(4),
+            .grid .app-card:nth-child(5) { grid-column: span 1; }
             .pagehead { padding: 28px 0 20px; }
             .topbar__inner { padding: 12px 16px; }
             .page { padding: 0 16px; }
@@ -415,6 +419,22 @@
                     <span class="pill pill--indigo">Inventario</span>
                     <span class="pill pill--emerald">Prezzi</span>
                     <span class="pill">Scorte</span>
+                </div>
+            </a>
+
+            <!-- EventApp -->
+            <a href="eventapp/frontend/events-app-angular/dist/events-app-angular/index.html" class="app-card eventapp">
+                <div class="app-card__top">
+                    <div class="app-icon">🎉</div>
+                    <span class="app-tag">Events</span>
+                </div>
+                <div>
+                    <div class="app-title">EventApp</div>
+                    <div class="app-description">Gestisci e organizza eventi: crea, monitora e coordina tutto da un'unica interfaccia.</div>
+                </div>
+                <div class="app-card__footer">
+                    <span class="pill pill--indigo">Angular</span>
+                    <span class="pill">.NET 8</span>
                 </div>
             </a>
         </section>
