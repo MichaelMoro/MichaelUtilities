@@ -1,0 +1,258 @@
+// ============================================
+// VARIABILI
+// ============================================
+
+$primary-color: #007AFF;
+$primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$success-color: #34C759;
+$error-color: #FF3B30;
+$warning-color: #FF9500;
+$info-color: #007AFF;
+$text-primary: #1C1C1E;
+$text-secondary: #8E8E93;
+$bg-light: #F2F2F7;
+$border-radius: 20px;
+$border-radius-small: 12px;
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// OVERLAY (Backdrop)
+// ============================================
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  z-index: 9998;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+// ============================================
+// DIALOG CONTAINER (Card iOS-style)
+// ============================================
+
+.dialog-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(30px) saturate(180%);
+  border-radius: $border-radius;
+  padding: 2.5rem 2rem 2rem;
+  max-width: 400px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  text-align: center;
+  animation: slideUpFade 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+
+  @media (max-width: 480px) {
+    max-width: 340px;
+    padding: 2rem 1.5rem 1.75rem;
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+// ============================================
+// ICON
+// ============================================
+
+.dialog-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  animation: iconPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.15s both;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: white;
+  }
+
+  // Colori per tipo
+  &.icon-success {
+    background: linear-gradient(135deg, $success-color 0%, darken($success-color, 10%) 100%);
+  }
+
+  &.icon-error {
+    background: linear-gradient(135deg, $error-color 0%, darken($error-color, 10%) 100%);
+  }
+
+  &.icon-warning {
+    background: linear-gradient(135deg, $warning-color 0%, darken($warning-color, 10%) 100%);
+  }
+
+  &.icon-info {
+    background: $primary-gradient;
+  }
+
+  &.icon-confirm {
+    background: $primary-gradient;
+  }
+}
+
+@keyframes iconPop {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+// ============================================
+// TITLE & MESSAGE
+// ============================================
+
+.dialog-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: $text-primary;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.5px;
+  animation: fadeSlideUp 0.4s ease-out 0.2s both;
+}
+
+.dialog-message {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: $text-secondary;
+  margin: 0 0 2rem 0;
+  animation: fadeSlideUp 0.4s ease-out 0.25s both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// ACTIONS (Buttons)
+// ============================================
+
+.dialog-actions {
+  display: flex;
+  gap: 0.75rem;
+  animation: fadeSlideUp 0.4s ease-out 0.3s both;
+
+  @media (max-width: 480px) {
+    flex-direction: column-reverse;
+    gap: 0.65rem;
+  }
+
+  button {
+    flex: 1;
+    padding: 0.875rem 1.5rem;
+    border-radius: $border-radius-small;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: none;
+    letter-spacing: 0;
+    transition: $transition-smooth;
+    will-change: transform;
+
+    @media (max-width: 480px) {
+      padding: 1rem;
+    }
+  }
+
+  .cancel-btn {
+    background: transparent !important;
+    color: $text-secondary !important;
+    border: 2px solid #E5E5EA !important;
+
+    &:hover {
+      background: $bg-light !important;
+      border-color: darken(#E5E5EA, 10%) !important;
+      color: $text-primary !important;
+      transform: translateY(-2px);
+    }
+  }
+
+  .confirm-btn {
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    // Colori per tipo
+    &.btn-success {
+      background: linear-gradient(135deg, $success-color 0%, darken($success-color, 10%) 100%) !important;
+    }
+
+    &.btn-error {
+      background: linear-gradient(135deg, $error-color 0%, darken($error-color, 10%) 100%) !important;
+    }
+
+    &.btn-warning {
+      background: linear-gradient(135deg, $warning-color 0%, darken($warning-color, 10%) 100%) !important;
+    }
+
+    &.btn-info {
+      background: $primary-gradient !important;
+    }
+
+    &.btn-confirm {
+      background: $primary-gradient !important;
+    }
+  }
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+button:focus-visible {
+  outline: 3px solid $primary-color;
+  outline-offset: 2px;
+}

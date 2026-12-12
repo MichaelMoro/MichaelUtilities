@@ -1,0 +1,155 @@
+@import "variables";
+
+.create-wrapper {
+  padding-top: 56px;
+  padding-bottom: 76px;
+  min-height: 100vh;
+  background: $bg;
+}
+
+.create-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: $space-6 $space-5 $space-10;
+  @media (max-width: $breakpoint-sm) { padding: $space-4 $space-4 $space-10; }
+}
+
+// ── Header ─────────────────────────────────
+.page-header {
+  display: flex; align-items: center; gap: $space-4;
+  margin-bottom: $space-8; padding-bottom: $space-6; border-bottom: 1px solid $border;
+
+  .back-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; background: $surface; border: 1px solid $border;
+    color: $ink; cursor: pointer; flex-shrink: 0;
+    mat-icon { font-size: 20px; width: 20px; height: 20px; }
+    &:hover { background: $bg-off; }
+  }
+
+  .header-content {
+    h1 { font-family: $font-display; font-size: $font-size-2xl; font-weight: $font-weight-extrabold; letter-spacing: -0.02em; color: $ink; margin: 0; }
+    p  { font-size: $font-size-sm; color: $ink-3; margin: $space-1 0 0; }
+  }
+}
+
+.form-card { background: transparent; }
+
+// ── Sections ───────────────────────────────
+.form-section {
+  padding: $space-6 0; border-bottom: 1px solid $border;
+  &:last-of-type { border-bottom: none; }
+
+  .section-header {
+    display: flex; align-items: center; gap: $space-2; margin-bottom: $space-5;
+    mat-icon { font-size: 18px; width: 18px; height: 18px; color: $ink-3; }
+    h2 { font-size: $font-size-xs; font-weight: $font-weight-semibold; letter-spacing: 0.08em; text-transform: uppercase; color: $ink-3; margin: 0; }
+  }
+}
+
+.form-fields { display: flex; flex-direction: column; gap: $space-5; }
+
+// ── Native fields ───────────────────────────
+.field-group { display: flex; flex-direction: column; gap: $space-2; }
+
+.field-label {
+  font-size: $font-size-xs; font-weight: $font-weight-semibold;
+  letter-spacing: 0.05em; text-transform: uppercase; color: $ink-3;
+  .req { color: $signal; margin-left: 2px; }
+  .field-optional { font-weight: $font-weight-normal; text-transform: none; letter-spacing: 0; color: $ink-4; }
+}
+
+.field-input {
+  width: 100%; height: 52px; padding: 0 $space-4;
+  background: $surface; border: 1px solid $border; border-radius: 0;
+  font-family: $font-family; font-size: $font-size-base; color: $ink;
+  box-sizing: border-box; -webkit-appearance: none; appearance: none;
+  transition: border-color $transition-fast; outline: none;
+
+  &::placeholder { color: $ink-4; }
+  &:focus { border-color: $ink; }
+
+  &.field-textarea { height: auto; padding: $space-3 $space-4; resize: vertical; min-height: 110px; line-height: $line-height-relaxed; }
+
+  &.field-select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23898980' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right $space-4 center; padding-right: $space-8;
+    option { color: $ink; background: $surface; }
+    option:disabled { color: $ink-4; }
+  }
+
+  &--prefix { padding-left: $space-8; }
+}
+
+.field-prefix-wrap {
+  position: relative;
+  .field-prefix { position: absolute; left: $space-4; top: 50%; transform: translateY(-50%); font-size: $font-size-base; color: $ink-3; pointer-events: none; font-family: $font-mono; }
+}
+
+input[type="datetime-local"].field-input {
+  font-family: $font-mono; font-size: $font-size-sm; color: $ink;
+  &::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: pointer; }
+}
+
+.date-row, .info-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: $space-4;
+  @media (max-width: 400px) { grid-template-columns: 1fr; }
+}
+
+.field-hint { font-size: $font-size-xs; color: $ink-3; a { color: $signal; text-decoration: underline; } }
+.field-error { font-size: $font-size-xs; color: $signal; font-weight: $font-weight-medium; }
+
+.image-upload-container { margin-top: $space-2; }
+
+.error-banner {
+  display: flex; align-items: center; gap: $space-2;
+  padding: $space-3 $space-4; background: $signal-soft; border: 1px solid rgba($signal, 0.3);
+  font-size: $font-size-sm; color: $signal-dark; margin: $space-4 0;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; color: $signal; flex-shrink: 0; }
+}
+
+// ── Form actions ───────────────────────────
+.form-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: $space-3;
+  margin-top: $space-8; padding-top: $space-6; border-top: 1px solid $border;
+
+  @media (max-width: $breakpoint-sm) { flex-direction: column; }
+
+  .right-actions { display: flex; gap: $space-3; @media (max-width: $breakpoint-sm) { width: 100%; } }
+
+  .delete-btn, .cancel-btn, .submit-btn {
+    display: flex; align-items: center; justify-content: center; gap: $space-2;
+    height: 52px; padding: 0 $space-5;
+    font-family: $font-family; font-size: $font-size-base; font-weight: $font-weight-semibold;
+    border-radius: 0; cursor: pointer; box-sizing: border-box; -webkit-appearance: none; line-height: 1;
+    @media (max-width: $breakpoint-sm) { width: 100%; }
+  }
+
+  .delete-btn {
+    background: transparent; color: $signal; border: 1px solid rgba($signal, 0.3);
+    &:hover { background: $signal-soft; }
+  }
+  .cancel-btn {
+    background: transparent; color: $ink-2; border: 1px solid $border-strong;
+    &:hover { background: rgba($accent-purple, 0.08); border-color: $accent-purple; color: $ink; }
+  }
+  .submit-btn {
+    flex: 1; background: $signal; color: #fff; border: none;
+    &:hover:not(:disabled) { background: $signal-dark; box-shadow: 0 0 20px rgba($signal, 0.4); }
+    &:disabled { background: $ink-4; color: $ink-3; cursor: not-allowed; box-shadow: none; }
+  }
+}
+
+// ── Loading ────────────────────────────────
+.loading-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: $space-16; text-align: center;
+  p { font-size: $font-size-sm; color: $ink-3; margin-top: $space-4; }
+}
+
+.spinner-custom {
+  width: 32px; height: 32px; border: 3px solid $border; border-top-color: $ink;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

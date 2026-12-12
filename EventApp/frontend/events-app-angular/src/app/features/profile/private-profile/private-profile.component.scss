@@ -1,0 +1,315 @@
+@import "variables";
+
+.profile-wrapper {
+  padding-top: 56px;
+  min-height: 100vh;
+  background: $bg;
+}
+
+// ── Header / avatar ────────────────────────
+.profile-header {
+  background: $ink;
+  padding: $space-8 $space-5 $space-10;
+  text-align: center;
+  position: relative;
+}
+
+.avatar-section {
+  display: flex; flex-direction: column; align-items: center; gap: $space-3;
+}
+
+.avatar-container { position: relative; display: inline-block; }
+
+.avatar {
+  width: 88px; height: 88px;
+  border: 3px solid rgba($surface, 0.3);
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: $ink-2;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+  mat-icon { font-size: 56px; width: 56px; height: 56px; color: rgba($surface, 0.5); }
+}
+
+.edit-avatar-btn {
+  position: absolute; bottom: -6px; right: -6px;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  background: $surface !important; color: $ink !important;
+  border: none !important; border-radius: 0 !important; cursor: pointer;
+  box-shadow: none !important;
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+.avatar-upload-section {
+  margin-top: $space-4;
+  max-width: 320px;
+}
+
+.user-name {
+  font-family: $font-display; font-size: $font-size-2xl;
+  font-weight: $font-weight-extrabold; color: $surface; margin: 0;
+}
+
+.user-email {
+  font-size: $font-size-sm; color: rgba($surface, 0.6); margin: 0;
+  font-family: $font-mono;
+}
+
+.role-badge {
+  display: inline-flex; align-items: center; gap: $space-1;
+  padding: $space-1 $space-3;
+  border: 1px solid rgba($surface, 0.3);
+  font-size: $font-size-xs; font-weight: $font-weight-semibold;
+  letter-spacing: 0.08em; text-transform: uppercase; color: rgba($surface, 0.8);
+
+  mat-icon { font-size: 14px; width: 14px; height: 14px; }
+
+  &.local   { border-color: rgba($signal, 0.5); color: lighten($signal, 20%); }
+  &.user    { border-color: rgba($surface, 0.3); }
+}
+
+// ── Content ────────────────────────────────
+.profile-content {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: $space-6 $space-5 $space-10;
+  display: flex; flex-direction: column; gap: $space-6;
+
+  @media (max-width: $breakpoint-sm) { padding: $space-4 $space-4 $space-10; }
+}
+
+// ── Cards ──────────────────────────────────
+.info-card,
+.venue-card,
+.events-section {
+  background: $surface;
+  border: 1px solid $border;
+}
+
+.card-header,
+.venue-card-header,
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: $space-4 $space-5;
+  border-bottom: 1px solid $border;
+
+  .card-title,
+  .section-title {
+    display: flex; align-items: center; gap: $space-2;
+    mat-icon { font-size: 18px; width: 18px; height: 18px; color: $ink-3; }
+    h2 {
+      font-size: $font-size-xs; font-weight: $font-weight-semibold;
+      letter-spacing: 0.08em; text-transform: uppercase; color: $ink-3; margin: 0;
+    }
+  }
+}
+
+// Edit icon button (pencil)
+.edit-btn {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid $border; color: $ink-3; cursor: pointer;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  &:hover { color: $ink; background: $bg-off; }
+}
+
+// ── Info rows ──────────────────────────────
+.card-content { padding: $space-4 $space-5; }
+
+.info-row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: $space-3; padding: $space-3 0; border-bottom: 1px solid $border;
+  &:last-child { border-bottom: none; }
+
+  .label {
+    display: flex; align-items: center; gap: $space-1;
+    font-size: $font-size-xs; font-weight: $font-weight-semibold;
+    text-transform: uppercase; letter-spacing: 0.06em; color: $ink-3;
+    white-space: nowrap;
+    mat-icon { font-size: 14px; width: 14px; height: 14px; }
+  }
+
+  .value {
+    font-size: $font-size-sm; color: $ink; text-align: right;
+    word-break: break-word;
+  }
+}
+
+// ── Edit form ──────────────────────────────
+.edit-form {
+  display: flex; flex-direction: column; gap: $space-4;
+
+  .modern-field {
+    width: 100%;
+    ::ng-deep {
+      .mat-mdc-text-field-wrapper { background: $surface !important; border-radius: 0 !important; }
+      .mdc-notched-outline__leading,
+      .mdc-notched-outline__notch,
+      .mdc-notched-outline__trailing { border-color: $border !important; border-radius: 0 !important; }
+      &.mat-focused {
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing { border-color: $ink !important; border-width: 1px !important; }
+      }
+      .mat-mdc-form-field-infix { min-height: 52px; padding: 14px 0; }
+      input { font-family: $font-family !important; font-size: $font-size-base !important; color: $ink !important; }
+      .mat-mdc-floating-label { font-family: $font-family !important; color: $ink-3 !important; }
+      .mat-mdc-form-field-focus-overlay { display: none !important; }
+    }
+  }
+}
+
+// ── Card actions ───────────────────────────
+.card-actions {
+  display: flex; gap: $space-3; padding: $space-4 $space-5;
+  border-top: 1px solid $border;
+
+  .save-btn,
+  .logout-btn,
+  .create-btn {
+    display: flex !important; align-items: center !important; gap: $space-2 !important;
+    height: 44px !important; padding: 0 $space-4 !important;
+    font-family: $font-family !important; font-size: $font-size-sm !important;
+    font-weight: $font-weight-semibold !important; border-radius: 0 !important;
+    cursor: pointer; box-sizing: border-box;
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  }
+
+  .save-btn {
+    background: $ink !important; color: $surface !important; border: none !important;
+    &:hover { background: $ink-2 !important; }
+  }
+
+  .logout-btn {
+    background: transparent !important; color: $ink-3 !important;
+    border: 1px solid $border !important;
+    &:hover { color: $ink !important; }
+  }
+}
+
+// ── Venue preview ──────────────────────────
+.venue-preview {
+  display: flex; align-items: center; gap: $space-4;
+  padding: $space-4 $space-5; cursor: pointer;
+  transition: background $transition-fast;
+  &:hover { background: $bg-off; }
+}
+
+.venue-logo {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: $bg-off; border: 1px solid $border;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  img { width: 100%; height: 100%; object-fit: cover; }
+  mat-icon { font-size: 28px; width: 28px; height: 28px; color: $ink-4; }
+}
+
+.venue-info {
+  flex: 1; min-width: 0;
+  h3 { font-size: $font-size-base; font-weight: $font-weight-semibold; color: $ink; margin: 0; }
+  span {
+    display: flex; align-items: center; gap: $space-1;
+    font-size: $font-size-xs; color: $ink-3; margin-top: 2px;
+    mat-icon { font-size: 14px; width: 14px; height: 14px; }
+  }
+}
+
+.edit-venue-btn {
+  width: 36px; height: 36px; border: 1px solid $border; background: $surface;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: $ink-3;
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  &:hover { color: $ink; background: $bg-off; }
+}
+
+.create-btn {
+  display: flex !important; align-items: center !important; gap: $space-2 !important;
+  height: 36px !important; padding: 0 $space-3 !important;
+  background: $ink !important; color: $surface !important; border: none !important;
+  border-radius: 0 !important; cursor: pointer;
+  font-family: $font-family !important; font-size: $font-size-xs !important;
+  font-weight: $font-weight-semibold !important;
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+// ── Events grid / list ─────────────────────
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $space-3;
+  padding: $space-4 $space-5;
+
+  @media (max-width: $breakpoint-sm) { grid-template-columns: 1fr; gap: $space-3; }
+}
+
+.event-card {
+  background: $bg; border: 1px solid $border;
+  overflow: hidden; cursor: pointer;
+  transition: border-color $transition-fast;
+  &:hover { border-color: $ink-3; }
+
+  .event-image {
+    height: 130px; overflow: hidden; position: relative;
+    img { width: 100%; height: 100%; object-fit: cover; }
+    .image-overlay { position: absolute; inset: 0; background: rgba($ink, 0.08); }
+    .past-badge {
+      position: absolute; top: $space-2; left: $space-2;
+      padding: 2px $space-2; background: $ink-2; color: $surface;
+      font-size: 10px; font-weight: $font-weight-bold; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+  }
+
+  .event-content {
+    padding: $space-3;
+    h3 { font-size: $font-size-sm; font-weight: $font-weight-semibold; color: $ink; margin: 0 0 $space-2; }
+  }
+
+  .event-meta { display: flex; flex-direction: column; gap: 4px; }
+
+  .meta-item {
+    display: flex; align-items: center; gap: $space-1;
+    font-size: $font-size-xs; color: $ink-3;
+    mat-icon { font-size: 13px; width: 13px; height: 13px; }
+  }
+
+  .event-actions {
+    padding: $space-2 $space-3; border-top: 1px solid $border;
+    display: flex; justify-content: flex-end;
+  }
+}
+
+.edit-event-btn {
+  width: 32px; height: 32px; border: 1px solid $border; background: transparent;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; color: $ink-3;
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+  &:hover { color: $ink; }
+}
+
+// ── Past events section ────────────────────
+.past-events-section .event-card { opacity: 0.75; }
+
+// ── No events ─────────────────────────────
+.no-events {
+  padding: $space-10 $space-5; text-align: center;
+
+  .no-events-icon mat-icon { font-size: 40px; width: 40px; height: 40px; color: $border; display: block; margin: 0 auto $space-3; }
+  h3 { font-size: $font-size-lg; font-weight: $font-weight-semibold; color: $ink; margin: 0 0 $space-1; }
+  p  { font-size: $font-size-sm; color: $ink-3; margin: 0 0 $space-5; }
+
+  button {
+    display: inline-flex !important; align-items: center !important; gap: $space-2 !important;
+    height: 44px !important; padding: 0 $space-5 !important;
+    background: $ink !important; color: $surface !important;
+    border: none !important; border-radius: 0 !important; cursor: pointer;
+    font-family: $font-family !important; font-size: $font-size-sm !important;
+    font-weight: $font-weight-semibold !important;
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  }
+}
+
+// ── Loading ────────────────────────────────
+.loading-state {
+  padding: $space-16 $space-5; text-align: center;
+  p { font-size: $font-size-sm; color: $ink-3; margin-top: $space-4; }
+
+  ::ng-deep mat-spinner circle { stroke: $ink !important; }
+}

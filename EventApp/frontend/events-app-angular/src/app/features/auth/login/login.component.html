@@ -1,0 +1,90 @@
+<div class="auth-page">
+
+  <!-- Panel sinistro — brand (solo desktop) -->
+  <div class="auth-brand">
+    <a class="auth-brand__logo" routerLink="/events">
+      <img class="auth-brand__svg" src="assets/logo/2night-logo.svg" alt="2Night" />
+    </a>
+    <p class="auth-brand__tag">Il programma degli eventi vicino a te.</p>
+  </div>
+
+  <!-- Panel destro — form -->
+  <div class="auth-panel">
+    <div class="auth-form-wrap">
+
+      <!-- Header mobile: back + logo -->
+      <div class="auth-mobile-header">
+        <a class="auth-back" routerLink="/events">
+          <mat-icon>arrow_back</mat-icon>
+        </a>
+        <a class="auth-mobile-brand" routerLink="/events">
+          <img class="auth-mobile-brand__logo" src="assets/logo/2night-logo.svg" alt="2Night" />
+        </a>
+        <div class="auth-back-spacer"></div>
+      </div>
+
+      <div class="auth-form-head">
+        <h1 class="auth-form-head__title">Accedi</h1>
+        <p class="auth-form-head__sub">Inserisci le tue credenziali per continuare</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+
+        <!-- Email -->
+        <div class="auth-field">
+          <label class="auth-field__label" for="login-email">Email</label>
+          <input class="auth-field__input"
+                 id="login-email"
+                 type="email"
+                 formControlName="email"
+                 autocomplete="email"
+                 placeholder="nome@esempio.it"
+                 inputmode="email" />
+          <span class="auth-field__error"
+                *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+            Inserisci un'email valida
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="auth-field">
+          <label class="auth-field__label" for="login-pw">Password</label>
+          <div class="auth-field__pw-wrap">
+            <input class="auth-field__input"
+                   id="login-pw"
+                   [type]="showPassword ? 'text' : 'password'"
+                   formControlName="password"
+                   autocomplete="current-password"
+                   placeholder="••••••••" />
+            <button type="button" class="auth-field__pw-toggle"
+                    (click)="showPassword = !showPassword">
+              <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </div>
+          <span class="auth-field__error"
+                *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+            Minimo 6 caratteri
+          </span>
+        </div>
+
+        <!-- Errore server -->
+        <div class="auth-error" *ngIf="errorMessage">
+          <span class="auth-error__dot"></span>
+          {{ errorMessage }}
+        </div>
+
+        <!-- Submit -->
+        <button class="auth-submit" type="submit" [disabled]="loginForm.invalid">
+          Accedi
+        </button>
+
+      </form>
+
+      <p class="auth-alt">
+        Non hai un account?
+        <a routerLink="/register" class="auth-alt__link">Registrati</a>
+      </p>
+
+    </div>
+  </div>
+</div>

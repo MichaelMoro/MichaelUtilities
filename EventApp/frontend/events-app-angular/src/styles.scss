@@ -1,0 +1,496 @@
+@use "@angular/material" as mat;
+@import "leaflet/dist/leaflet.css";
+@import "styles/variables";
+
+// ============================================
+// FONTS — Space Grotesk + Inter + JetBrains Mono
+// ============================================
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+// ============================================
+// MATERIAL THEME — dark, palette neon 2Night
+// ============================================
+@include mat.core();
+
+$night-primary: mat.m2-define-palette((
+  50: #2A0018,  100: #4D002E, 200: #800050, 300: #b30070,
+  400: #d90088, 500: #FF007F, 600: #cc0066, 700: #990049,
+  800: #66002d, 900: #330014,
+  contrast: (50: #fff, 100: #fff, 200: #fff, 300: #fff,
+             400: #fff, 500: #fff, 600: #fff, 700: #fff,
+             800: #fff, 900: #fff)
+));
+
+$night-accent: mat.m2-define-palette((
+  50: #002A29,  100: #004D4B, 200: #007F7D, 300: #00b3b0,
+  400: #00c8c5, 500: #00DFD8, 600: #00b3ad, 700: #008a85,
+  800: #005e5b, 900: #003130,
+  contrast: (50: #fff, 100: #fff, 200: #fff, 300: #000,
+             400: #000, 500: #000, 600: #000, 700: #fff,
+             800: #fff, 900: #fff)
+));
+
+$night-warn: mat.m2-define-palette((
+  50: #2A0018,  100: #4D002E, 200: #800050, 300: #b30070,
+  400: #d90088, 500: #FF007F, 600: #cc0066, 700: #990049,
+  800: #66002d, 900: #330014,
+  contrast: (50: #fff, 100: #fff, 200: #fff, 300: #fff,
+             400: #fff, 500: #fff, 600: #fff, 700: #fff,
+             800: #fff, 900: #fff)
+));
+
+$night-theme: mat.m2-define-dark-theme((
+  color: (
+    primary: $night-primary,
+    accent:  $night-accent,
+    warn:    $night-warn,
+  ),
+  typography: mat.m2-define-typography-config(
+    $font-family: $font-family,
+  ),
+));
+
+@include mat.all-component-themes($night-theme);
+
+// ============================================
+// RESET & BASE
+// ============================================
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $ink;
+  background: $bg;
+  min-height: 100vh;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+
+  // Spazio per la bottom bar su mobile
+  @media (max-width: calc(#{$breakpoint-md} - 1px)) {
+    padding-bottom: 60px;
+  }
+}
+
+// ============================================
+// TYPOGRAPHY
+// ============================================
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  color: $ink;
+  letter-spacing: -0.03em;
+}
+
+h1 { font-size: $font-size-4xl; }
+h2 { font-size: $font-size-3xl; }
+h3 { font-size: $font-size-2xl; }
+h4 { font-size: $font-size-xl; }
+h5 { font-size: $font-size-lg; }
+h6 { font-size: $font-size-base; }
+
+a {
+  color: $ink-2;
+  text-decoration: none;
+  transition: color $transition-fast;
+  &:hover { color: $accent-cyan; }
+}
+
+.num, [data-mono] {
+  @include mono-num;
+}
+
+// ============================================
+// SCROLLBAR
+// ============================================
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: $bg; }
+::-webkit-scrollbar-thumb { background: $accent-purple; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: $signal; }
+::-webkit-scrollbar-thumb:hover { background: $ink-3; }
+
+// ============================================
+// SELECTION & FOCUS
+// ============================================
+::selection { background: rgba($signal, 0.12); color: $signal-dark; }
+:focus-visible { @include focus-ring; }
+
+// ============================================
+// MATERIAL OVERRIDES — spigoli vivi, no gradienti
+// ============================================
+
+// Form Fields — dark neon
+.mat-mdc-form-field {
+  width: 100%;
+
+  .mat-mdc-text-field-wrapper {
+    background: $bg-off !important;
+    border-radius: 0 !important;
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: $border !important;
+    border-radius: 0 !important;
+  }
+
+  .mdc-floating-label, .mat-mdc-floating-label {
+    color: $ink-3 !important;
+  }
+
+  .mat-mdc-input-element, input.mat-mdc-input-element {
+    color: $ink !important;
+    caret-color: $accent-cyan !important;
+  }
+
+  &.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: $accent-purple !important;
+      border-width: 1px !important;
+    }
+    .mdc-floating-label { color: $accent-cyan !important; }
+  }
+
+  .mat-mdc-form-field-subscript-wrapper { display: none; }
+}
+
+// Buttons Material — neon
+.mat-mdc-raised-button,
+.mat-mdc-flat-button {
+  border-radius: 2px !important;
+  font-weight: $font-weight-semibold !important;
+  letter-spacing: 0;
+  padding: $space-3 $space-6 !important;
+  min-height: 44px;
+  box-shadow: none !important;
+
+  &.mat-primary {
+    background: $signal !important;
+    color: #fff !important;
+    &:hover { background: $signal-dark !important; box-shadow: 0 0 16px rgba($signal, 0.35) !important; }
+  }
+
+  &.mat-warn {
+    background: $signal !important;
+    color: #fff !important;
+  }
+}
+
+.mat-mdc-outlined-button,
+.mat-mdc-stroked-button {
+  border-radius: 0 !important;
+  border-width: 1px !important;
+  font-weight: $font-weight-medium !important;
+}
+
+.mat-mdc-icon-button { border-radius: 0 !important; }
+
+// Cards
+.mat-mdc-card {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid $border !important;
+  background: $surface !important;
+}
+
+// Chips
+.mat-mdc-chip {
+  border-radius: 0 !important;
+  font-weight: $font-weight-medium !important;
+  font-size: $font-size-xs !important;
+}
+
+// Dialogs
+.mat-mdc-dialog-container {
+  border-radius: 0 !important;
+  .mdc-dialog__surface { border-radius: 0 !important; }
+}
+
+// Snackbar
+.mat-mdc-snack-bar-container {
+  border-radius: 0 !important;
+  .mdc-snackbar__surface { border-radius: 0 !important; }
+}
+
+// Select / Dropdown
+.mat-mdc-select-panel { border-radius: 0 !important; }
+.mat-mdc-autocomplete-panel { border-radius: 0 !important; }
+.mat-datepicker-popup { border-radius: 0 !important; }
+
+// Calendar — dark neon 2Night
+.mat-calendar {
+  font-family: $font-family !important;
+  border-radius: 0 !important;
+  background: $surface !important;
+
+  // Header: sfondo viola scuro
+  .mat-calendar-header {
+    background: $bg-off !important;
+    padding: $space-3 $space-4 !important;
+    border-bottom: 1px solid $border !important;
+
+    .mat-calendar-period-button {
+      color: $ink !important;
+      font-weight: $font-weight-bold;
+      font-family: $font-mono !important;
+      letter-spacing: 0.05em;
+    }
+    .mat-calendar-previous-button,
+    .mat-calendar-next-button {
+      color: $ink-3 !important;
+      &:hover { color: $accent-cyan !important; }
+    }
+  }
+
+  // Nomi giorni
+  .mat-calendar-table-header th,
+  .mat-calendar-body-label {
+    color: $ink-3 !important;
+    font-size: 11px !important;
+    font-weight: $font-weight-semibold !important;
+  }
+
+  // Celle
+  .mat-calendar-body-cell-content {
+    border-radius: 2px !important;
+    color: $ink !important;
+    font-family: $font-mono !important;
+  }
+
+  // Hover
+  .mat-calendar-body-cell:hover .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+    background: rgba($accent-purple, 0.15) !important;
+    color: $accent-cyan !important;
+  }
+
+  // Oggi
+  .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border: 1px solid $accent-purple !important;
+    color: $accent-cyan !important;
+    font-weight: $font-weight-bold;
+  }
+
+  // Selezionato
+  .mat-calendar-body-selected {
+    background: $signal !important;
+    color: #fff !important;
+    border-radius: 2px !important;
+    box-shadow: 0 0 10px rgba($signal, 0.4) !important;
+  }
+}
+
+// Autocomplete panel dark
+.mat-mdc-autocomplete-panel {
+  background: $surface !important;
+  border: 1px solid $border !important;
+  border-radius: 2px !important;
+
+  .mat-mdc-option {
+    color: $ink !important;
+    font-family: $font-family !important;
+    font-size: $font-size-sm !important;
+
+    &:hover, &.mat-mdc-option-active {
+      background: rgba($accent-purple, 0.15) !important;
+      color: $accent-cyan !important;
+    }
+  }
+}
+
+// Badge
+.mat-badge-content {
+  font-family: $font-mono !important;
+  font-weight: $font-weight-bold !important;
+  font-size: 10px !important;
+  border-radius: 0 !important;
+  background: $signal !important;
+}
+
+// ============================================
+// TOAST STYLES
+// ============================================
+.toast-success .mdc-snackbar__surface { background: $success !important; }
+.toast-error   .mdc-snackbar__surface { background: $error !important; }
+.toast-info    .mdc-snackbar__surface { background: $ink !important; }
+.toast-warning .mdc-snackbar__surface { background: $warning !important; }
+
+.toast-success, .toast-error, .toast-info, .toast-warning {
+  .mat-mdc-snack-bar-label, .mat-mdc-button { color: $surface !important; }
+}
+
+// ============================================
+// UTILITY CLASSES
+// ============================================
+.mono { @include mono-num; }
+.label-caps { @include label-caps; }
+.hairline { @include hairline-border; }
+.truncate { @include truncate(1); }
+.truncate-2 { @include truncate(2); }
+
+// Status badge pill
+.status-badge {
+  @include label-caps;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: 2px 8px;
+
+  &--draft     { color: $ink-3; border: 1px solid $border; }
+  &--published { color: $ink; border: 1px solid $ink; }
+  &--cancelled { color: $signal; border: 1px solid $signal; background: $signal-soft; }
+  &--completed { color: $ink-3; border: 1px solid $border; }
+}
+
+// Live dot
+.live-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: $signal;
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+// Page layout helper
+.page-wrap {
+  @include page-container;
+  padding-top: $space-8;
+  padding-bottom: $space-16;
+}
+
+// Section header
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-4;
+  padding-bottom: $space-4;
+  border-bottom: 1px solid $border;
+  margin-bottom: $space-6;
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+// ============================================
+// SKELETON SHIMMER
+// ============================================
+.skeleton {
+  background: linear-gradient(90deg, $bg-off 25%, $border 50%, $bg-off 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+// ============================================
+// BOTTOM BAR — global (evita ViewEncapsulation)
+// ============================================
+.bottombar {
+  display: flex !important;
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  height: 60px !important;
+  background: $bg !important;
+  border-top: 1px solid $border !important;
+  box-shadow: 0 -2px 20px rgba($accent-purple, 0.15) !important;
+  align-items: stretch !important;
+
+  @media (min-width: $breakpoint-md) { display: none !important; }
+
+  &__item {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    text-decoration: none !important;
+    color: $ink-3 !important;
+    cursor: pointer !important;
+    padding: 4px 0 !important;
+    min-width: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    transition: color 100ms ease !important;
+
+    mat-icon {
+      font-size: 22px !important;
+      width: 22px !important;
+      height: 22px !important;
+      flex-shrink: 0 !important;
+    }
+
+    span {
+      font-size: 10px !important;
+      font-weight: $font-weight-semibold !important;
+      letter-spacing: 0.03em !important;
+      text-transform: uppercase !important;
+    }
+
+    &:hover, &.bottombar__item--active {
+      color: $accent-cyan !important;
+    }
+
+    &.bottombar__item--create {
+      color: $signal !important;
+      mat-icon {
+        font-size: 32px !important;
+        width: 32px !important;
+        height: 32px !important;
+        filter: drop-shadow(0 0 6px rgba($signal, 0.6));
+      }
+    }
+  }
+}
+
+// ============================================
+// REDUCED MOTION
+// ============================================
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

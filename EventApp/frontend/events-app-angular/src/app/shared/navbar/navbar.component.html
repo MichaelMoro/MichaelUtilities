@@ -1,0 +1,85 @@
+<nav class="topbar">
+  <div class="topbar__inner">
+
+    <!-- Brand (sinistra) -->
+    <a class="topbar__brand" routerLink="/events">
+      <img class="topbar__logo-full" src="assets/logo/2night-logo.svg" alt="2Night" />
+    </a>
+
+    <!-- Desktop nav links (centro) — nascosto su mobile -->
+    <div class="topbar__nav">
+      <a class="topbar__link" routerLink="/events" routerLinkActive="topbar__link--active"
+         [routerLinkActiveOptions]="{exact:true}">Programma</a>
+      <a class="topbar__link" routerLink="/events-map" routerLinkActive="topbar__link--active">Mappa</a>
+      <a class="topbar__link" routerLink="/friends" routerLinkActive="topbar__link--active"
+         *ngIf="isAuthenticated()">Amici</a>
+      <a class="topbar__link topbar__link--create" routerLink="/events/create"
+         *ngIf="isAuthenticated() && canCreateEvents()">+ Crea evento</a>
+    </div>
+
+    <!-- Azioni destra: SOLO notifiche / profilo / esci -->
+    <div class="topbar__actions">
+      <a class="topbar__icon-btn" routerLink="/notifications"
+         *ngIf="isAuthenticated()"
+         [attr.data-count]="(unreadCount$ | async) || null"
+         title="Notifiche">
+        <mat-icon>notifications_none</mat-icon>
+      </a>
+      <button class="topbar__icon-btn" (click)="goToProfile()"
+              *ngIf="isAuthenticated()" title="Profilo">
+        <mat-icon>person_outline</mat-icon>
+      </button>
+      <button class="topbar__icon-btn" (click)="logout()"
+              *ngIf="isAuthenticated()" title="Esci">
+        <mat-icon>logout</mat-icon>
+      </button>
+      <button class="topbar__btn topbar__btn--solid" (click)="goToLogin()"
+              *ngIf="!isAuthenticated()">Accedi</button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- BOTTOM BAR — fixed footer, solo mobile -->
+<nav class="bottombar" *ngIf="isAuthenticated()">
+  <a class="bottombar__item" routerLink="/events"
+     routerLinkActive="bottombar__item--active"
+     [routerLinkActiveOptions]="{exact:true}">
+    <mat-icon>event</mat-icon>
+    <span>Programma</span>
+  </a>
+  <a class="bottombar__item" routerLink="/events-map"
+     routerLinkActive="bottombar__item--active">
+    <mat-icon>map</mat-icon>
+    <span>Mappa</span>
+  </a>
+  <a class="bottombar__item" routerLink="/friends"
+     routerLinkActive="bottombar__item--active">
+    <mat-icon>group</mat-icon>
+    <span>Amici</span>
+  </a>
+  <a class="bottombar__item bottombar__item--create"
+     routerLink="/events/create"
+     *ngIf="canCreateEvents()">
+    <mat-icon>add_circle</mat-icon>
+    <span>Crea</span>
+  </a>
+</nav>
+
+<nav class="bottombar" *ngIf="!isAuthenticated()">
+  <a class="bottombar__item" routerLink="/events"
+     routerLinkActive="bottombar__item--active"
+     [routerLinkActiveOptions]="{exact:true}">
+    <mat-icon>event</mat-icon>
+    <span>Programma</span>
+  </a>
+  <a class="bottombar__item" routerLink="/events-map"
+     routerLinkActive="bottombar__item--active">
+    <mat-icon>map</mat-icon>
+    <span>Mappa</span>
+  </a>
+  <div class="bottombar__item bottombar__item--login" (click)="goToLogin()">
+    <mat-icon>login</mat-icon>
+    <span>Accedi</span>
+  </div>
+</nav>

@@ -1,0 +1,182 @@
+<app-navbar></app-navbar>
+
+<div class="profile-wrapper" *ngIf="!loading && profile">
+
+  <!-- Header -->
+  <div class="profile-header">
+    <button mat-icon-button class="back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div class="avatar-section">
+      <div class="avatar">
+        <img *ngIf="profile.profileImageUrl" [src]="profile.profileImageUrl" [alt]="profile.firstName">
+        <span *ngIf="!profile.profileImageUrl" class="initials">{{ getInitials() }}</span>
+      </div>
+
+      <h1 class="user-name">{{ profile.firstName || 'Utente' }} {{ profile.lastName || '' }}</h1>
+
+      <!-- Info pills -->
+      <div class="info-pills">
+        <div class="info-pill" *ngIf="profile.city">
+          <mat-icon>place</mat-icon>
+          <span>{{ profile.city || 'Città non specificata' }}</span>
+        </div>
+        <div class="info-pill" *ngIf="isLocal && profile.phone">
+          <mat-icon>phone</mat-icon>
+          <span>{{ profile.phone }}</span>
+        </div>
+        <div class="info-pill" *ngIf="isLocal && profile.email">
+          <mat-icon>email</mat-icon>
+          <span>{{ profile.email }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="profile-content">
+
+    <!-- UTENTE NORMALE -->
+    <ng-container *ngIf="!isLocal && participations">
+
+      <!-- Partecipa -->
+      <div class="events-section">
+        <div class="section-title">
+          <mat-icon>check_circle</mat-icon>
+          <h2>Partecipa a</h2>
+          <span class="count">{{ participations.going?.length || 0 }}</span>
+        </div>
+
+        <div class="events-list" *ngIf="participations.going?.length > 0">
+          <div class="event-row" *ngFor="let event of participations.going" (click)="goToEvent(event.id)">
+            <div class="event-thumb">
+              <img [src]="event.imageUrl || 'https://via.placeholder.com/80x80'" [alt]="event.title">
+            </div>
+            <div class="event-info">
+              <h3>{{ event.title }}</h3>
+              <span class="event-meta">
+                <mat-icon>event</mat-icon>
+                {{ event.startDate | date:'d MMM yyyy':'':'it-IT' }}
+              </span>
+              <span class="event-meta" *ngIf="event.venue">
+                <mat-icon>place</mat-icon>
+                {{ event.venue.name }}, {{ event.venue.city }}
+              </span>
+            </div>
+            <mat-icon class="chevron">chevron_right</mat-icon>
+          </div>
+        </div>
+
+        <div class="empty-inline" *ngIf="!participations.going?.length">
+          <mat-icon>event_busy</mat-icon>
+          <span>Nessun evento in programma</span>
+        </div>
+      </div>
+
+      <!-- Interessato -->
+      <div class="events-section">
+        <div class="section-title">
+          <mat-icon>star_outline</mat-icon>
+          <h2>Interessato a</h2>
+          <span class="count">{{ participations.interested?.length || 0 }}</span>
+        </div>
+
+        <div class="events-list" *ngIf="participations.interested?.length > 0">
+          <div class="event-row" *ngFor="let event of participations.interested" (click)="goToEvent(event.id)">
+            <div class="event-thumb">
+              <img [src]="event.imageUrl || 'https://via.placeholder.com/80x80'" [alt]="event.title">
+            </div>
+            <div class="event-info">
+              <h3>{{ event.title }}</h3>
+              <span class="event-meta">
+                <mat-icon>event</mat-icon>
+                {{ event.startDate | date:'d MMM yyyy':'':'it-IT' }}
+              </span>
+              <span class="event-meta" *ngIf="event.venue">
+                <mat-icon>place</mat-icon>
+                {{ event.venue.name }}, {{ event.venue.city }}
+              </span>
+            </div>
+            <mat-icon class="chevron">chevron_right</mat-icon>
+          </div>
+        </div>
+
+        <div class="empty-inline" *ngIf="!participations.interested?.length">
+          <mat-icon>star_border</mat-icon>
+          <span>Nessun evento seguito</span>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- LOCALE -->
+    <ng-container *ngIf="isLocal && participations">
+
+      <!-- Eventi futuri -->
+      <div class="events-section">
+        <div class="section-title">
+          <mat-icon>event</mat-icon>
+          <h2>Prossimi eventi</h2>
+          <span class="count">{{ participations.going?.length || 0 }}</span>
+        </div>
+
+        <div class="events-list" *ngIf="participations.going?.length > 0">
+          <div class="event-row" *ngFor="let event of participations.going" (click)="goToEvent(event.id)">
+            <div class="event-thumb">
+              <img [src]="event.imageUrl || 'https://via.placeholder.com/80x80'" [alt]="event.title">
+            </div>
+            <div class="event-info">
+              <h3>{{ event.title }}</h3>
+              <span class="event-meta">
+                <mat-icon>event</mat-icon>
+                {{ event.startDate | date:'d MMM yyyy':'':'it-IT' }}
+              </span>
+            </div>
+            <mat-icon class="chevron">chevron_right</mat-icon>
+          </div>
+        </div>
+
+        <div class="empty-inline" *ngIf="!participations.going?.length">
+          <mat-icon>event_busy</mat-icon>
+          <span>Nessun evento in programma</span>
+        </div>
+      </div>
+
+      <!-- Eventi passati -->
+      <div class="events-section past">
+        <div class="section-title">
+          <mat-icon>history</mat-icon>
+          <h2>Eventi passati</h2>
+          <span class="count">{{ participations.interested?.length || 0 }}</span>
+        </div>
+
+        <div class="events-list" *ngIf="participations.interested?.length > 0">
+          <div class="event-row past-row" *ngFor="let event of participations.interested" (click)="goToEvent(event.id)">
+            <div class="event-thumb">
+              <img [src]="event.imageUrl || 'https://via.placeholder.com/80x80'" [alt]="event.title">
+            </div>
+            <div class="event-info">
+              <h3>{{ event.title }}</h3>
+              <span class="event-meta">
+                <mat-icon>event</mat-icon>
+                {{ event.startDate | date:'d MMM yyyy':'':'it-IT' }}
+              </span>
+            </div>
+            <mat-icon class="chevron">chevron_right</mat-icon>
+          </div>
+        </div>
+
+        <div class="empty-inline" *ngIf="!participations.interested?.length">
+          <mat-icon>history</mat-icon>
+          <span>Nessun evento passato</span>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="loading-state" *ngIf="loading">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>

@@ -1,0 +1,161 @@
+<app-navbar></app-navbar>
+
+<div class="el-page">
+
+  <!-- ── HEADER ──────────────────────────────────────── -->
+  <header class="el-header">
+    <div class="el-header__inner">
+      <div class="el-header__left">
+        <span class="el-header__label">PROGRAMMA</span>
+        <div class="el-header__title-row">
+          <span class="el-header__count mono">{{ events.length > 0 ? events.length : '0' }}</span>
+          <span class="el-header__title-sub">eventi</span>
+        </div>
+      </div>
+      <span class="el-header__date mono" *ngIf="!loading">
+        {{ today | date:'EEE d MMM yyyy' : '' : 'it-IT' | uppercase }}
+      </span>
+    </div>
+  </header>
+
+  <!-- ── TOOLBAR ──────────────────────────────────────── -->
+  <div class="el-toolbar">
+
+    <!-- Ricerca -->
+    <div class="el-search">
+      <mat-icon class="el-search__icon">search</mat-icon>
+      <input class="el-search__input"
+             placeholder="Cerca evento, locale, città…"
+             [formControl]="searchControl" />
+      <button class="el-search__clear" *ngIf="searchControl.value" (click)="searchControl.setValue('')">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Filtri in riga -->
+    <div class="el-filters">
+
+      <!-- Filtro città -->
+      <div class="el-filter-wrap" [class.el-filter-wrap--active]="filterForm.get('city')?.value"
+           #cityWrap>
+        <button class="el-filter-btn" (click)="toggleFilter('city', cityWrap)">
+          <span>{{ filterForm.get('city')?.value || 'Città' }}</span>
+          <mat-icon>{{ activeFilter === 'city' ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </div>
+
+      <!-- Filtro data -->
+      <div class="el-filter-wrap" [class.el-filter-wrap--active]="filterForm.get('startDate')?.value"
+           #dateWrap>
+        <button class="el-filter-btn" (click)="toggleFilter('date', dateWrap)">
+          <span>{{ filterForm.get('startDate')?.value
+            ? (filterForm.get('startDate')?.value | date:'d MMM' : '' : 'it-IT')
+            : 'Data' }}</span>
+          <mat-icon>{{ activeFilter === 'date' ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </div>
+
+      <!-- Reset filtri -->
+      <button class="el-filter-clear" *ngIf="hasActiveFilters()" (click)="clearFilters()">
+        <mat-icon>close</mat-icon> Reset
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Dropdown città — fuori dalla toolbar, usa position:fixed -->
+  <div class="el-dropdown-fixed" *ngIf="activeFilter === 'city'"
+       [style.top.px]="dropdownTop" [style.left.px]="dropdownLeft"
+       [formGroup]="filterForm">
+    <app-city-autocomplete formControlName="city"></app-city-autocomplete>
+  </div>
+
+  <!-- Dropdown data — fuori dalla toolbar, usa position:fixed -->
+  <div class="el-dropdown-fixed el-dropdown-fixed--calendar" *ngIf="activeFilter === 'date'"
+       [style.top.px]="dropdownTop" [style.left.px]="dropdownLeft">
+    <mat-calendar [startAt]="today"
+                  [selected]="filterForm.get('startDate')?.value"
+                  (selectedChange)="onDateSelected($event)">
+    </mat-calendar>
+    <button class="el-dropdown__clear-btn" (click)="clearDateFilter()">
+      Rimuovi filtro data
+    </button>
+  </div>
+
+  <!-- ── LISTA EVENTI ─────────────────────────────────── -->
+  <main class="el-content">
+
+    <!-- Loading skeleton -->
+    <ng-container *ngIf="loading">
+      <div class="el-skeleton" *ngFor="let i of [1,2,3,4,5]">
+        <div class="el-skeleton__date"></div>
+        <div class="el-skeleton__body">
+          <div class="el-skeleton__title"></div>
+          <div class="el-skeleton__meta"></div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Empty state -->
+    <div class="el-empty" *ngIf="!loading && displayedEvents.length === 0">
+      <span class="el-empty__icon">◈</span>
+      <p class="el-empty__text">Nessun evento trovato</p>
+      <button class="el-empty__reset" (click)="clearFilters()">Reset filtri</button>
+    </div>
+
+    <!-- Lista eventi -->
+    <div class="el-list" *ngIf="!loading && displayedEvents.length > 0">
+      <div class="el-row" *ngFor="let event of displayedEvents"
+           (click)="viewEvent(event.id)" tabindex="0"
+           (keydown.enter)="viewEvent(event.id)">
+
+        <!-- Data -->
+        <div class="el-row__date">
+          <span class="el-row__day">{{ event.startDate | date:'d' : '' : 'it-IT' }}</span>
+          <span class="el-row__month">{{ event.startDate | date:'MMM' : '' : 'it-IT' | uppercase }}</span>
+          <span class="el-row__time">{{ event.startDate | date:'HH:mm' }}</span>
+        </div>
+
+        <!-- Thumbnail immagine -->
+        <div class="el-row__thumb">
+          <img *ngIf="event.imageUrl" [src]="event.imageUrl" [alt]="event.title" />
+          <div class="el-row__thumb-placeholder" *ngIf="!event.imageUrl">
+            <mat-icon>image</mat-icon>
+          </div>
+        </div>
+
+        <!-- Contenuto -->
+        <div class="el-row__body">
+          <div class="el-row__top">
+            <span class="el-row__status-dot" [ngClass]="'el-row__status-dot--' + (event.status | lowercase)"></span>
+            <h3 class="el-row__title">{{ event.title }}</h3>
+          </div>
+          <div class="el-row__meta">
+            <span *ngIf="event.venue" class="el-row__venue">{{ event.venue.name }} · {{ event.venue.city }}</span>
+            <span class="el-row__cat" *ngIf="event.category">{{ event.category }}</span>
+          </div>
+        </div>
+
+        <!-- Prezzo -->
+        <div class="el-row__price">
+          <span class="el-row__price-val" *ngIf="event.price && event.price > 0">
+            {{ event.price | currency:'EUR':'symbol':'1.0-0':'it-IT' }}
+          </span>
+          <span class="el-row__price-free" *ngIf="!event.price || event.price === 0">Free</span>
+        </div>
+
+        <!-- Freccia -->
+        <mat-icon class="el-row__arrow">chevron_right</mat-icon>
+
+      </div>
+    </div>
+
+    <!-- Paginazione -->
+    <nav class="el-pagination" *ngIf="!loading && events.length > pageSize">
+      <button class="el-pagination__btn" [disabled]="!hasPreviousPage" (click)="previousPage()">← Precedente</button>
+      <span class="el-pagination__info mono">{{ currentPage + 1 }} / {{ totalPages }}</span>
+      <button class="el-pagination__btn" [disabled]="!hasNextPage" (click)="nextPage()">Successiva →</button>
+    </nav>
+
+  </main>
+</div>

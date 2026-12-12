@@ -1,0 +1,334 @@
+// ============================================
+// VARIABILI
+// ============================================
+
+$primary-color: #007AFF;
+$primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$success-color: #34C759;
+$error-color: #FF3B30;
+$text-primary: #1C1C1E;
+$text-secondary: #8E8E93;
+$bg-light: #F2F2F7;
+$border-radius: 16px;
+$border-radius-small: 12px;
+$transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// WRAPPER
+// ============================================
+
+.image-upload-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+// ============================================
+// PREVIEW CONTAINER (con immagine)
+// ============================================
+
+.preview-container {
+  width: 100%;
+
+  .preview-frame {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    border-radius: $border-radius;
+    overflow: hidden;
+    border: 3px solid $bg-light;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: $transition-smooth;
+
+    &:hover {
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+
+      .preview-overlay {
+        opacity: 1;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.03);
+    }
+
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.4) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(0, 0, 0, 0.4) 100%
+      );
+      opacity: 0;
+      transition: $transition-smooth;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 1rem;
+
+      .remove-btn {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: $transition-smooth;
+
+        mat-icon {
+          color: $error-color;
+          font-size: 22px;
+          width: 22px;
+          height: 22px;
+          transform: translate(-3px, -3px);
+        }
+
+        &:hover {
+          transform: scale(1.1) rotate(90deg);
+          background: white !important;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// UPLOAD PLACEHOLDER (senza immagine)
+// ============================================
+
+.upload-placeholder {
+  width: 100%;
+  max-width: 500px;
+  border: 3px dashed rgba($primary-color, 0.3);
+  border-radius: $border-radius;
+  background: $bg-light;
+  padding: 3rem 2rem;
+  transition: $transition-smooth;
+  cursor: pointer;
+
+  &:hover {
+    border-color: rgba($primary-color, 0.5);
+    background: darken($bg-light, 2%);
+    transform: translateY(-2px);
+  }
+
+  .placeholder-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+
+    .placeholder-icon {
+      width: 88px;
+      height: 88px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+      mat-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        color: lighten($text-secondary, 15%);
+      }
+    }
+
+    .placeholder-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .placeholder-hint {
+      font-size: 0.95rem;
+      color: $text-secondary;
+      margin: 0;
+    }
+  }
+}
+
+// ============================================
+// UPLOAD ACTIONS (pulsanti)
+// ============================================
+
+.upload-actions {
+  display: flex;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+
+  button {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.875rem 1.5rem;
+    border-radius: $border-radius-small;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: none;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: $transition-smooth;
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    mat-spinner {
+      display: inline-block;
+    }
+
+    &.select-btn {
+      border: 2px solid #E5E5EA !important;
+      color: $text-secondary !important;
+      background: white !important;
+
+      &:hover:not([disabled]) {
+        background: $bg-light !important;
+        border-color: darken(#E5E5EA, 10%) !important;
+        color: $text-primary !important;
+        transform: translateY(-2px);
+      }
+
+      &[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    &.upload-btn {
+      background: $primary-gradient !important;
+      color: white !important;
+      border: none !important;
+      box-shadow: 0 4px 15px rgba($primary-color, 0.3);
+
+      &:hover:not([disabled]) {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba($primary-color, 0.4);
+      }
+
+      &:active:not([disabled]) {
+        transform: translateY(0);
+      }
+
+      &[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      mat-spinner ::ng-deep circle {
+        stroke: white !important;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+// ============================================
+// UPLOAD HINT
+// ============================================
+
+.upload-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: $text-secondary;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background: rgba($primary-color, 0.05);
+  border-radius: $border-radius-small;
+  border: 1px solid rgba($primary-color, 0.15);
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: $primary-color;
+    flex-shrink: 0;
+  }
+}
+
+// ============================================
+// RESPONSIVE
+// ============================================
+
+@media (max-width: 600px) {
+  .upload-placeholder {
+    padding: 2rem 1.5rem;
+
+    .placeholder-content {
+      .placeholder-icon {
+        width: 72px;
+        height: 72px;
+
+        mat-icon {
+          font-size: 40px;
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      .placeholder-title {
+        font-size: 1rem;
+      }
+
+      .placeholder-hint {
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+// ============================================
+// ACCESSIBILITÀ E PERFORMANCE
+// ============================================
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+button:focus-visible {
+  outline: 3px solid $primary-color;
+  outline-offset: 2px;
+}
+
+.preview-frame {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}

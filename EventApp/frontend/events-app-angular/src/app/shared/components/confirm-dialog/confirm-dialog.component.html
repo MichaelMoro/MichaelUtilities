@@ -1,0 +1,36 @@
+<div class="dialog-overlay" (click)="onCancel()"></div>
+
+<div class="dialog-container" (click)="$event.stopPropagation()">
+
+  <!-- Icon -->
+  <div class="dialog-icon" [ngClass]="getIconClass()">
+    <mat-icon>{{ getIcon() }}</mat-icon>
+  </div>
+
+  <!-- Title -->
+  <h2 class="dialog-title">{{ data.title }}</h2>
+
+  <!-- Message -->
+  <p class="dialog-message">{{ data.message }}</p>
+
+  <!-- Actions -->
+  <div class="dialog-actions">
+    <button
+      mat-stroked-button
+      class="cancel-btn"
+      *ngIf="data.showCancel"
+      (click)="onCancel()"
+    >
+      {{ data.cancelText }}
+    </button>
+
+    <button
+      mat-flat-button
+      class="confirm-btn"
+      [ngClass]="'btn-' + data.type"
+      (click)="onConfirm()"
+    >
+      {{ data.confirmText }}
+    </button>
+  </div>
+</div>

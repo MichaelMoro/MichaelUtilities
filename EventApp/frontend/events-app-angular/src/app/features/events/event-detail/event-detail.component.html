@@ -1,0 +1,518 @@
+<!-- Navbar Moderna -->
+<app-navbar></app-navbar>
+
+<div class="detail-wrapper" *ngIf="!loading && event">
+  <!-- Hero Image Header -->
+  <div class="hero-header">
+    <div class="hero-image">
+      <img
+        [src]="event.imageUrl || 'https://via.placeholder.com/1400x500'"
+        [alt]="event.title"
+      />
+      <div class="image-overlay"></div>
+    </div>
+
+    <!-- Title Overlay -->
+    <div class="hero-content">
+      <div class="title-container">
+        <h1>{{ event.title }}</h1>
+        <div class="category-badge" *ngIf="event.category">
+          <mat-icon>category</mat-icon>
+          <span>{{ event.category }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content-wrapper">
+    <div class="content-grid">
+      <!-- Left Column: Main Info -->
+      <div class="main-column">
+        <!-- Event Info Card -->
+        <div class="info-card">
+          <!-- Date & Time -->
+          <div class="info-section">
+            <div class="info-row">
+              <div class="info-icon">
+                <mat-icon>event</mat-icon>
+              </div>
+              <div class="info-content">
+                <h3>Data e Orario</h3>
+                <p class="primary-info">
+                  {{ event.startDate | date: "EEEE, d MMMM y" : "" : "it-IT" }}
+                </p>
+                <p class="secondary-info">
+                  Dalle {{ event.startDate | date: "HH:mm" }}
+                  <span *ngIf="event.endDate">
+                    alle {{ event.endDate | date: "HH:mm" }}</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Location -->
+          <div class="info-section" *ngIf="event.venue">
+            <div class="info-row">
+              <div class="info-icon">
+                <mat-icon>place</mat-icon>
+              </div>
+              <div class="info-content">
+                <h3>Località</h3>
+                <p class="primary-info">{{ event.venue.name }}</p>
+                <p class="secondary-info">{{ event.venue.address }}</p>
+                <p class="secondary-info">{{ event.venue.city }}</p>
+                <button mat-flat-button class="map-btn" (click)="openMap()">
+                  <mat-icon>map</mat-icon>
+                  Vedi sulla Mappa
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Description -->
+          <div class="info-section">
+            <h2 class="section-title">
+              <mat-icon>description</mat-icon>
+              Descrizione
+            </h2>
+            <p class="description-text">{{ event.description }}</p>
+          </div>
+
+
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="reviews-card" *ngIf="reviewData">
+          <div class="card-header">
+            <h2>
+              <mat-icon>star</mat-icon>
+              Recensioni
+            </h2>
+            <span class="review-count">({{ reviewData.totalReviews }})</span>
+          </div>
+
+          <!-- Average Rating -->
+          <div class="average-rating-box" *ngIf="reviewData.totalReviews > 0">
+            <div class="rating-number">
+              {{ reviewData.averageRating | number: "1.1-1" }}
+            </div>
+            <div class="rating-stars">
+              <mat-icon
+                *ngFor="
+                  let filled of getStarArray(
+                    Math.round(reviewData.averageRating)
+                  )
+                "
+                [class.filled]="filled"
+              >
+                {{ filled ? "star" : "star_border" }}
+              </mat-icon>
+            </div>
+          </div>
+
+          <!-- Add Review Button -->
+          <button
+            mat-flat-button
+            color="primary"
+            class="add-review-btn"
+            (click)="toggleReviewForm()"
+            *ngIf="!showReviewForm && !currentUserReview && isAuthenticated()"
+          >
+            <mat-icon>rate_review</mat-icon>
+            Scrivi una Recensione
+          </button>
+
+          <!-- User Review Notice -->
+          <div
+            class="user-review-badge"
+            *ngIf="currentUserReview && !editingReviewId"
+          >
+            <mat-icon>check_circle</mat-icon>
+            <span>Hai già recensito questo evento</span>
+          </div>
+
+          <!-- Review Form -->
+          <div class="review-form-card" *ngIf="showReviewForm">
+            <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+              <h3>La Tua Recensione</h3>
+
+              <mat-form-field appearance="outline" class="modern-field">
+                <mat-label>Valutazione</mat-label>
+                <mat-select formControlName="rating">
+                  <mat-option [value]="5">⭐⭐⭐⭐⭐ Eccellente</mat-option>
+                  <mat-option [value]="4">⭐⭐⭐⭐ Molto Buono</mat-option>
+                  <mat-option [value]="3">⭐⭐⭐ Buono</mat-option>
+                  <mat-option [value]="2">⭐⭐ Sufficiente</mat-option>
+                  <mat-option [value]="1">⭐ Scarso</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="modern-field">
+                <mat-label>Commento</mat-label>
+                <textarea
+                  matInput
+                  formControlName="comment"
+                  rows="4"
+                  placeholder="Condividi la tua esperienza..."
+                ></textarea>
+              </mat-form-field>
+
+              <div class="form-actions">
+                <button
+                  mat-stroked-button
+                  type="button"
+                  (click)="toggleReviewForm()"
+                >
+                  Annulla
+                </button>
+                <button
+                  mat-flat-button
+                  color="primary"
+                  type="submit"
+                  [disabled]="!reviewForm.valid"
+                >
+                  Pubblica
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Reviews List -->
+          <div
+            class="reviews-list"
+            *ngIf="reviewData && reviewData.reviews.length > 0"
+          >
+            <div class="review-item" *ngFor="let review of reviewData.reviews">
+              <!-- View Mode -->
+              <div *ngIf="editingReviewId !== review.id">
+                <div class="review-header">
+                  <div class="reviewer-info">
+                    <div class="reviewer-avatar">
+                      <img
+                        *ngIf="review.user.profileImageUrl"
+                        [src]="review.user.profileImageUrl"
+                        [alt]="review.user.firstName"
+                        class="avatar-img"
+                      />
+                      <mat-icon *ngIf="!review.user.profileImageUrl"
+                        >account_circle</mat-icon
+                      >
+                    </div>
+                    <div class="reviewer-details">
+                      <strong
+                        >{{ review.user.firstName || "Utente" }}
+                        {{ review.user.lastName || "" }}</strong
+                      >
+                      <small>{{
+                        review.createdAt | date: "dd/MM/yyyy" : "" : "it-IT"
+                      }}</small>
+                    </div>
+                  </div>
+                  <div class="review-rating">
+                    <mat-icon
+                      *ngFor="let filled of getStarArray(review.rating)"
+                      [class.filled]="filled"
+                    >
+                      {{ filled ? "star" : "star_border" }}
+                    </mat-icon>
+                  </div>
+                </div>
+
+                <p class="review-text" *ngIf="review.comment">
+                  {{ review.comment }}
+                </p>
+
+                <!-- Review Actions -->
+                <div class="review-actions" *ngIf="canEditReview(review)">
+                  <button mat-icon-button (click)="editReview(review)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button
+                    mat-icon-button
+                    color="warn"
+                    (click)="deleteReview(review.id)"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Edit Mode -->
+              <div
+                *ngIf="editingReviewId === review.id"
+                class="review-edit-form"
+              >
+                <form
+                  [formGroup]="editReviewForm"
+                  (ngSubmit)="updateReview(review.id)"
+                >
+                  <h4>Modifica Recensione</h4>
+
+                  <mat-form-field appearance="outline" class="modern-field">
+                    <mat-label>Valutazione</mat-label>
+                    <mat-select formControlName="rating">
+                      <mat-option [value]="5">⭐⭐⭐⭐⭐ Eccellente</mat-option>
+                      <mat-option [value]="4">⭐⭐⭐⭐ Molto Buono</mat-option>
+                      <mat-option [value]="3">⭐⭐⭐ Buono</mat-option>
+                      <mat-option [value]="2">⭐⭐ Sufficiente</mat-option>
+                      <mat-option [value]="1">⭐ Scarso</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="modern-field">
+                    <mat-label>Commento</mat-label>
+                    <textarea
+                      matInput
+                      formControlName="comment"
+                      rows="3"
+                    ></textarea>
+                  </mat-form-field>
+
+                  <div class="form-actions">
+                    <button
+                      mat-stroked-button
+                      type="button"
+                      class="cancel-btn"
+                      (click)="cancelEdit()"
+                    >
+                      Annulla
+                    </button>
+                    <button
+                      mat-flat-button
+                      type="submit"
+                      class="save-btn"
+                      [disabled]="!editReviewForm.valid"
+                    >
+                      Salva
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Reviews -->
+          <div class="no-reviews" *ngIf="reviewData.totalReviews === 0">
+            <mat-icon>rate_review</mat-icon>
+            <p>Nessuna recensione ancora. Sii il primo a recensire!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Actions & Sidebar -->
+      <div class="sidebar-column">
+        <!-- Action Card -->
+        <div class="action-card">
+          <!-- Price Badge -->
+          <div class="price-section">
+            <div class="price-badge" *ngIf="event.price">
+              <span class="price">{{ event.price | currency: "EUR" }}</span>
+            </div>
+            <div class="free-badge" *ngIf="!event.price || event.price === 0">
+              <mat-icon>celebration</mat-icon>
+              <span>GRATIS</span>
+            </div>
+          </div>
+
+          <!-- Participate Button -->
+          <!-- Participate Section -->
+          <div class="participate-section">
+            <!-- Se NON sta partecipando: mostra 2 pulsanti -->
+            <div class="participate-options" *ngIf="!isParticipating">
+              <button
+                mat-flat-button
+                class="participate-btn going"
+                (click)="participate(1)"
+              >
+                <mat-icon>check_circle</mat-icon>
+                Partecipo
+              </button>
+
+              <button
+                mat-stroked-button
+                class="participate-btn interested"
+                (click)="participate(0)"
+              >
+                <mat-icon>star_outline</mat-icon>
+                Interessato
+              </button>
+            </div>
+
+            <!-- Se STA partecipando: mostra status + remove -->
+            <div class="participate-active" *ngIf="isParticipating">
+              <!-- mostra status sempre -->
+              <div
+                class="current-status"
+                [ngClass]="'status-' + participationStatus"
+              >
+                <mat-icon>{{
+                  participationStatus === 1 ? "check_circle" : "star"
+                }}</mat-icon>
+                <span>{{
+                  participationStatus === 1 ? "Partecipo" : "Interessato"
+                }}</span>
+              </div>
+
+              <!-- nascondi X se evento concluso -->
+              <button
+                mat-icon-button
+                class="remove-participation-btn"
+                (click)="removeParticipation()"
+                *ngIf="!isEventPast()"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+
+            <p
+              class="participation-hint"
+              *ngIf="isParticipating && !isEventPast()"
+            >
+              Clicca sulla X per rimuovere
+            </p>
+          </div>
+
+          <!-- Share Button -->
+          <button mat-stroked-button class="share-btn" (click)="shareEvent()">
+            <mat-icon>share</mat-icon>
+            Condividi Evento
+          </button>
+
+          <!-- Stats -->
+          <div class="stats-section" *ngIf="eventStats">
+            <div class="stats-header">
+              <mat-icon>analytics</mat-icon>
+              <h3>Statistiche</h3>
+            </div>
+
+            <div class="stat-item">
+              <mat-icon>people</mat-icon>
+              <div class="stat-info">
+                <span class="stat-value">{{ eventStats.going }}</span>
+                <span class="stat-label">Partecipanti</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <mat-icon>star</mat-icon>
+              <div class="stat-info">
+                <span class="stat-value">{{ eventStats.interested }}</span>
+                <span class="stat-label">Interessati</span>
+              </div>
+            </div>
+
+            <div class="stat-item" *ngIf="eventStats.maxParticipants">
+              <mat-icon>event_seat</mat-icon>
+              <div class="stat-info">
+                <span class="stat-value">{{ eventStats.availableSpots }}</span>
+                <span class="stat-label">Posti Liberi</span>
+              </div>
+            </div>
+
+            <button
+              mat-stroked-button
+              class="participants-toggle"
+              (click)="toggleParticipants()"
+            >
+              <mat-icon>{{
+                showParticipants ? "expand_less" : "expand_more"
+              }}</mat-icon>
+              {{ showParticipants ? "Nascondi" : "Mostra" }} Partecipanti
+            </button>
+          </div>
+
+          <!-- Participants List -->
+          <div
+            class="participants-section"
+            *ngIf="showParticipants && participants.length > 0"
+          >
+            <h3>
+              <mat-icon>people</mat-icon>
+              Partecipanti ({{ participants.length }})
+            </h3>
+
+            <div
+              class="participant-item"
+              *ngFor="let participant of participants"
+              (click)="goToUserProfile(participant.user.id)"
+              style="cursor: pointer"
+            >
+              <div class="participant-avatar">
+                <img
+                  *ngIf="participant.user.profileImageUrl"
+                  [src]="participant.user.profileImageUrl"
+                  [alt]="participant.user.firstName"
+                  class="avatar-img"
+                />
+                <mat-icon *ngIf="!participant.user.profileImageUrl"
+                  >account_circle</mat-icon
+                >
+              </div>
+              <div class="participant-details">
+                <strong>
+                  {{ participant.user.firstName || "Utente" }}
+                  {{ participant.user.lastName || "" }}
+                </strong>
+                <span
+                  class="status-badge"
+                  [ngClass]="{
+                    going: participant.status === 1,
+                    interested: participant.status === 0,
+                    notgoing: participant.status === 2,
+                  }"
+                >
+                  {{ getStatusLabel(participant.status) }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue Card -->
+        <div
+          class="venue-card"
+          *ngIf="event.venue"
+          (click)="goToVenue(event.venue.id)"
+          style="cursor: pointer"
+        >
+          <div class="venue-header">
+            <mat-icon>store</mat-icon>
+            <h3>Il Locale</h3>
+          </div>
+
+          <img
+            *ngIf="event.venue.logoUrl"
+            [src]="event.venue.logoUrl"
+            [alt]="event.venue.name"
+            class="venue-image"
+          />
+
+          <h4>{{ event.venue.name }}</h4>
+          <p class="venue-description">{{ event.venue.description }}</p>
+
+          <div class="venue-contact" *ngIf="event.venue.phoneNumber">
+            <mat-icon>phone</mat-icon>
+            <span>{{ event.venue.phoneNumber }}</span>
+          </div>
+
+          <div class="venue-contact" *ngIf="event.venue.website">
+            <mat-icon>language</mat-icon>
+            <a [href]="event.venue.website" target="_blank">Visita il Sito</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div class="loading-state" *ngIf="loading">
+  <div class="spinner-custom"></div>
+  <p>Caricamento evento...</p>
+</div>

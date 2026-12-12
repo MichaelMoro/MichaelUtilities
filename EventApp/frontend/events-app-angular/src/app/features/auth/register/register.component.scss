@@ -1,0 +1,387 @@
+@import "variables";
+
+// Register riusa gli stili di login — stessa struttura auth-page
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Brand panel ────────────────────────────
+.auth-brand {
+  background: $ink;
+  color: $surface;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: $space-8;
+
+  @media (max-width: $breakpoint-md) { display: none; }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    text-decoration: none;
+  }
+
+  &__svg {
+    width: 180px;
+    height: auto;
+    display: block;
+  }
+
+  &__mark { display: none; }
+
+  &__name {
+    font-family: $font-display;
+    font-size: $font-size-base;
+    font-weight: $font-weight-extrabold;
+    letter-spacing: 0.04em;
+    color: $surface;
+  }
+
+  &__tag {
+    font-size: $font-size-2xl;
+    font-family: $font-display;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-snug;
+    letter-spacing: -0.02em;
+    color: rgba($surface, 0.7);
+    max-width: 240px;
+  }
+}
+
+// ── Form panel ─────────────────────────────
+.auth-panel {
+  background: $bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-6 $space-5;
+  border-left: 1px solid $border;
+  overflow-y: auto;
+  min-height: 100vh;
+
+  @media (max-width: $breakpoint-md) {
+    border-left: none;
+    align-items: flex-start;
+    padding: 0;
+  }
+}
+
+.auth-form-wrap {
+  width: 100%;
+  max-width: 480px;
+  padding: $space-4 0;
+
+  @media (max-width: $breakpoint-md) {
+    max-width: 100%;
+    padding: 0 $space-5 $space-8;
+  }
+}
+
+// ── Header mobile: back + logo ──────────────
+.auth-mobile-header {
+  display: none;
+
+  @media (max-width: $breakpoint-md) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-4 0 $space-6 0;
+  }
+}
+
+.auth-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  color: $ink;
+  text-decoration: none;
+  border: 1px solid $border;
+  background: $surface;
+  transition: background $transition-fast;
+
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+  &:hover { background: $bg-off; }
+}
+
+.auth-mobile-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+
+  &__logo {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+}
+
+.auth-back-spacer { width: 44px; }
+
+.auth-form-head {
+  margin-bottom: $space-6;
+
+  &__title {
+    font-family: $font-display;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-extrabold;
+    letter-spacing: -0.03em;
+    color: $ink;
+  }
+
+  &__sub {
+    margin-top: $space-2;
+    font-size: $font-size-sm;
+    color: $ink-3;
+  }
+}
+
+// ── Stepper pills ──────────────────────────
+.reg-steps {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-6;
+}
+
+.reg-step {
+  @include label-caps;
+  color: $ink-4;
+  transition: color $transition-fast;
+
+  &--active { color: $ink; }
+  &--done   { color: $success; }
+}
+
+.reg-steps__sep { color: $ink-4; font-size: $font-size-xs; }
+
+// ── Step panels ────────────────────────────
+.reg-step-panel { animation: fadeIn $transition-slow; }
+
+// ── Role cards ─────────────────────────────
+.role-cards {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-bottom: $space-8;
+}
+
+.role-card {
+  display: block;
+  border: 1px solid $border;
+  background: $surface;
+  cursor: pointer;
+  transition: border-color $transition-fast, background $transition-fast;
+
+  &:hover { border-color: $ink-3; }
+
+  &--selected {
+    border-color: $ink;
+    background: $bg-off;
+  }
+
+  &__radio { display: none; }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    padding: $space-5;
+  }
+
+  &__icon {
+    font-size: 1.5rem;
+    color: $ink-3;
+    flex-shrink: 0;
+    width: 32px;
+    text-align: center;
+
+    .role-card--selected & { color: $ink; }
+  }
+
+  &__title {
+    display: block;
+    font-family: $font-display;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $ink;
+    letter-spacing: -0.01em;
+  }
+
+  &__desc {
+    display: block;
+    font-size: $font-size-sm;
+    color: $ink-3;
+    margin-top: 2px;
+  }
+}
+
+// ── Form ───────────────────────────────────
+.auth-form { display: flex; flex-direction: column; gap: $space-5; }
+
+.auth-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @media (max-width: $breakpoint-sm) { grid-template-columns: 1fr; }
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &--city {
+    // city autocomplete usa il suo layout interno
+    ::ng-deep {
+      mat-form-field { width: 100%; }
+      .mat-mdc-text-field-wrapper { background: $surface !important; }
+    }
+  }
+
+  &__label { @include label-caps; }
+
+  &__input {
+    height: 52px; // touch-friendly
+    padding: 0 $space-4;
+    background: $surface;
+    border: 1px solid $border;
+    font-family: $font-family;
+    font-size: $font-size-base;
+    color: $ink;
+    outline: none;
+    transition: border-color $transition-fast;
+    width: 100%;
+    -webkit-appearance: none;
+
+    &::placeholder { color: $ink-4; }
+    &:focus { border-color: $ink; }
+  }
+
+  &__pw-wrap {
+    position: relative;
+    display: flex;
+  }
+
+  &__pw-toggle {
+    position: absolute;
+    right: 0; top: 0;
+    width: 52px; height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: $ink-3;
+    cursor: pointer;
+
+    mat-icon { font-size: 20px; width: 20px; height: 20px; }
+    &:hover { color: $ink; }
+  }
+
+  &__pw-wrap &__input { padding-right: 52px; }
+
+  &__error {
+    font-size: $font-size-xs;
+    color: $signal;
+  }
+}
+
+// ── Error banner ───────────────────────────
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  background: $signal-soft;
+  border: 1px solid rgba($signal, 0.3);
+  font-size: $font-size-sm;
+  color: $signal-dark;
+
+  &__dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: $signal;
+    flex-shrink: 0;
+  }
+}
+
+// ── Actions ────────────────────────────────
+.reg-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  margin-top: $space-2;
+}
+
+.auth-submit {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  box-sizing: border-box;
+  padding: 0 $space-4 !important;
+  background: $ink;
+  color: $surface;
+  border: none !important;
+  border-radius: 0 !important;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  cursor: pointer;
+  transition: background $transition-fast;
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: center;
+
+  &:hover:not(:disabled) { background: $ink-2; }
+  &:disabled { background: $ink-4; cursor: not-allowed; }
+  &:active:not(:disabled) { transform: scale(0.99); }
+
+  &--small { flex: unset; min-width: 160px; width: auto !important; }
+}
+
+.auth-btn-ghost {
+  height: 52px;
+  padding: 0 $space-5;
+  background: transparent;
+  border: 1px solid $border;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $ink-3;
+  cursor: pointer;
+  transition: border-color $transition-fast, color $transition-fast;
+
+  &:hover { border-color: $ink-3; color: $ink; }
+}
+
+// ── Alt link ───────────────────────────────
+.auth-alt {
+  margin-top: $space-6;
+  font-size: $font-size-sm;
+  color: $ink-3;
+  text-align: center;
+
+  &__link {
+    color: $ink;
+    font-weight: $font-weight-semibold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    &:hover { color: $signal; }
+  }
+}

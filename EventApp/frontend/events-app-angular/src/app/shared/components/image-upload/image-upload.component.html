@@ -1,0 +1,72 @@
+<div class="image-upload-wrapper">
+
+  <!-- Preview Area (con immagine caricata) -->
+  <div class="preview-container" *ngIf="previewUrl">
+    <div class="preview-frame">
+      <img [src]="previewUrl" alt="Preview" />
+      <div class="preview-overlay">
+        <button
+          mat-icon-button
+          class="remove-btn"
+          (click)="removeImage()"
+          *ngIf="!uploading"
+          type="button"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Placeholder (quando non c'è immagine) -->
+  <div class="upload-placeholder" *ngIf="!previewUrl">
+    <div class="placeholder-content">
+      <div class="placeholder-icon">
+        <mat-icon>image</mat-icon>
+      </div>
+      <p class="placeholder-title">Nessuna immagine</p>
+      <p class="placeholder-hint">Clicca sotto per selezionare</p>
+    </div>
+  </div>
+
+  <!-- Hidden File Input -->
+  <input
+    type="file"
+    accept="image/*"
+    (change)="onFileSelected($event)"
+    #fileInput
+    style="display: none"
+  />
+
+  <!-- Upload Actions -->
+  <div class="upload-actions">
+    <button
+      mat-stroked-button
+      class="select-btn"
+      (click)="fileInput.click()"
+      [disabled]="uploading"
+      type="button"
+    >
+      <mat-icon>photo_camera</mat-icon>
+      <span>Scegli Immagine</span>
+    </button>
+
+    <button
+      mat-flat-button
+      class="upload-btn"
+      (click)="uploadImage()"
+      [disabled]="!selectedFile || uploading"
+      type="button"
+    >
+      <mat-spinner *ngIf="uploading" diameter="20"></mat-spinner>
+      <mat-icon *ngIf="!uploading">cloud_upload</mat-icon>
+      <span>{{ uploading ? 'Caricamento...' : 'Carica' }}</span>
+    </button>
+  </div>
+
+  <!-- Hint -->
+  <p class="upload-hint">
+    <mat-icon>info</mat-icon>
+    Formati: JPG, PNG, GIF, WEBP (max 5MB)
+  </p>
+</div>

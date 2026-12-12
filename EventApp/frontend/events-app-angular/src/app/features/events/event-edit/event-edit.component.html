@@ -1,0 +1,181 @@
+<!-- Navbar -->
+<app-navbar></app-navbar>
+
+<div class="create-wrapper" *ngIf="!loading">
+  <div class="create-container">
+
+    <!-- Header -->
+    <div class="page-header">
+      <button class="back-btn" type="button" (click)="cancel()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-content">
+        <h1>Modifica Evento</h1>
+        <p>Aggiorna i dettagli del tuo evento</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+
+      <!-- ── Informazioni Base ── -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon>edit_note</mat-icon>
+          <h2>Informazioni Base</h2>
+        </div>
+
+        <div class="form-fields">
+
+          <div class="field-group">
+            <label class="field-label" for="ee-title">Titolo Evento <span class="req">*</span></label>
+            <input id="ee-title" class="field-input" type="text"
+                   formControlName="title" placeholder="Es. Serata anni 90" />
+            <span class="field-error"
+                  *ngIf="eventForm.get('title')?.touched && eventForm.get('title')?.hasError('required')">
+              Il titolo è obbligatorio
+            </span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ee-desc">Descrizione <span class="req">*</span></label>
+            <textarea id="ee-desc" class="field-input field-textarea"
+                      formControlName="description" rows="4"
+                      placeholder="Descrivi l'evento..."></textarea>
+            <span class="field-error"
+                  *ngIf="eventForm.get('description')?.touched && eventForm.get('description')?.hasError('required')">
+              La descrizione è obbligatoria
+            </span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="ee-cat">Categoria</label>
+            <select id="ee-cat" class="field-input field-select" formControlName="category">
+              <option value="" disabled>Seleziona categoria</option>
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Località ── -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon>place</mat-icon>
+          <h2>Località</h2>
+        </div>
+
+        <div class="form-fields">
+          <div class="field-group">
+            <label class="field-label" for="ee-venue">Locale <span class="req">*</span></label>
+            <select id="ee-venue" class="field-input field-select" formControlName="venueId">
+              <option value="" disabled>Seleziona locale</option>
+              <option *ngFor="let venue of venues" [value]="venue.id">
+                {{ venue.name }} — {{ venue.city }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Data e Orario ── -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon>event</mat-icon>
+          <h2>Data e Orario</h2>
+        </div>
+
+        <div class="form-fields">
+          <div class="date-row">
+
+            <div class="field-group">
+              <label class="field-label" for="ee-start">Inizio <span class="req">*</span></label>
+              <input id="ee-start" class="field-input" type="datetime-local"
+                     formControlName="startDate" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ee-end">Fine <span class="field-optional">(opzionale)</span></label>
+              <input id="ee-end" class="field-input" type="datetime-local"
+                     formControlName="endDate" />
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Dettagli ── -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon>tune</mat-icon>
+          <h2>Dettagli</h2>
+        </div>
+
+        <div class="form-fields">
+          <div class="date-row">
+
+            <div class="field-group">
+              <label class="field-label" for="ee-price">Prezzo <span class="field-optional">(vuoto = gratuito)</span></label>
+              <div class="field-prefix-wrap">
+                <span class="field-prefix">€</span>
+                <input id="ee-price" class="field-input field-input--prefix" type="number"
+                       formControlName="price" placeholder="0.00" min="0" step="0.01" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ee-maxp">Max Partecipanti <span class="field-optional">(opz.)</span></label>
+              <input id="ee-maxp" class="field-input" type="number"
+                     formControlName="maxParticipants" placeholder="Illimitati" min="1" />
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Immagine ── -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon>image</mat-icon>
+          <h2>Immagine Evento</h2>
+        </div>
+        <div class="image-upload-container">
+          <app-image-upload
+            [currentImageUrl]="eventForm.get('imageUrl')?.value"
+            [uploadType]="'event'"
+            (imageUploaded)="onImageUploaded($event)">
+          </app-image-upload>
+        </div>
+      </div>
+
+      <!-- Error banner -->
+      <div class="error-banner" *ngIf="errorMessage">
+        <mat-icon>error</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="delete-btn" (click)="deleteEvent()">
+          Elimina
+        </button>
+        <div class="right-actions">
+          <button type="button" class="cancel-btn" (click)="cancel()">
+            Annulla
+          </button>
+          <button type="submit" class="submit-btn" [disabled]="!eventForm.valid">
+            Salva Modifiche
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div class="loading-state" *ngIf="loading">
+  <div class="spinner-custom"></div>
+  <p>Caricamento evento...</p>
+</div>

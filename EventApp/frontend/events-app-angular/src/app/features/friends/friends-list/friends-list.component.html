@@ -1,0 +1,343 @@
+<!-- Navbar Moderna -->
+<app-navbar></app-navbar>
+
+<div class="friends-wrapper">
+  <!-- Header con Gradient -->
+  <div class="friends-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>people</mat-icon>
+      </div>
+      <h1>Amici</h1>
+      <p>Connettiti con chi ami gli eventi</p>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="friends-content">
+    <mat-tab-group animationDuration="300ms">
+      <!-- ======================== -->
+      <!-- TAB 1: CERCA             -->
+      <!-- ======================== -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <div class="tab-label">
+            <mat-icon>search</mat-icon>
+            <span>Cerca</span>
+          </div>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="tab-header">
+            <h2>Cerca Utenti</h2>
+            <p>Cerca i tuoi amici</p>
+          </div>
+
+          <!-- Search Field -->
+          <mat-form-field
+            appearance="outline"
+            class="modern-field search-field"
+          >
+            <mat-label>Nome utente</mat-label>
+            <input matInput [formControl]="searchControl" />
+            <mat-icon matPrefix>search</mat-icon>
+          </mat-form-field>
+
+          <!-- Search Results -->
+          <div class="results-list" *ngIf="searchResults.length > 0">
+            <div class="user-card" *ngFor="let user of searchResults">
+              <div class="user-info">
+                <div class="user-avatar">
+                  <img
+                    *ngIf="user.profileImageUrl"
+                    [src]="user.profileImageUrl"
+                    [alt]="user.firstName"
+                    class="avatar-img"
+                  />
+                  <mat-icon *ngIf="!user.profileImageUrl"
+                    >account_circle</mat-icon
+                  >
+                </div>
+                <div class="user-details">
+                  <h3>
+                    {{ user.firstName || "Utente" }} {{ user.lastName || "" }}
+                  </h3>
+                </div>
+              </div>
+              <div class="user-action">
+                <div class="status-chip" *ngIf="!canSendRequest(user)">
+                  {{ getStatusLabel(user) }}
+                </div>
+                <button
+                  mat-flat-button
+                  class="add-btn"
+                  *ngIf="canSendRequest(user)"
+                  (click)="sendFriendRequest(user.id)"
+                >
+                  <mat-icon>person_add</mat-icon>
+                  <span class="btn-label">Aggiungi</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Results -->
+          <div
+            class="empty-state"
+            *ngIf="
+              searchControl.value &&
+              searchControl.value.length >= 3 &&
+              searchResults.length === 0
+            "
+          >
+            <div class="empty-icon">
+              <mat-icon>search_off</mat-icon>
+            </div>
+            <h3>Nessun utente trovato</h3>
+            <p>Prova con un altro nome o cognome</p>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- ======================== -->
+      <!-- TAB 2: RICHIESTE         -->
+      <!-- ======================== -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <div class="tab-label">
+            <mat-icon
+              [matBadge]="pendingRequests.length"
+              matBadgeColor="warn"
+              matBadgeSize="small"
+              [matBadgeHidden]="pendingRequests.length === 0"
+            >
+              mail
+            </mat-icon>
+            <span>Richieste</span>
+          </div>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="tab-header">
+            <h2>Richieste di Amicizia</h2>
+            <p>
+              {{ pendingRequests.length }} richiest{{
+                pendingRequests.length === 1 ? "a" : "e"
+              }}
+              in attesa
+            </p>
+          </div>
+
+          <!-- Requests List -->
+          <div class="results-list" *ngIf="pendingRequests.length > 0">
+            <div
+              class="user-card request-card"
+              *ngFor="let request of pendingRequests"
+            >
+              <div class="user-info">
+                <div class="user-avatar">
+                  <img
+                    *ngIf="request.requester.profileImageUrl"
+                    [src]="request.requester.profileImageUrl"
+                    [alt]="request.requester.firstName"
+                    class="avatar-img"
+                  />
+                  <mat-icon *ngIf="!request.requester.profileImageUrl"
+                    >account_circle</mat-icon
+                  >
+                </div>
+                <div class="user-details">
+                  <h3>
+                    {{ request.requester.firstName || "Utente" }}
+                    {{ request.requester.lastName || "" }}
+                  </h3>
+                  <p>{{ request.requester.email }}</p>
+                  <small>{{
+                    request.createdAt | date: "dd/MM/yyyy" : "" : "it-IT"
+                  }}</small>
+                </div>
+              </div>
+              <div class="request-actions">
+                <button
+                  mat-icon-button
+                  class="accept-btn"
+                  (click)="acceptRequest(request.id)"
+                >
+                  <mat-icon>check</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  class="reject-btn"
+                  (click)="rejectRequest(request.id)"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Requests -->
+          <div class="empty-state" *ngIf="pendingRequests.length === 0">
+            <div class="empty-icon">
+              <mat-icon>inbox</mat-icon>
+            </div>
+            <h3>Nessuna richiesta</h3>
+            <p>Non hai richieste di amicizia in attesa</p>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- ======================== -->
+      <!-- TAB 3: I MIEI AMICI      -->
+      <!-- ======================== -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <div class="tab-label">
+            <mat-icon
+              [matBadge]="friends.length"
+              matBadgeColor="primary"
+              matBadgeSize="small"
+              [matBadgeHidden]="friends.length === 0"
+            >
+              people
+            </mat-icon>
+            <span>Amici</span>
+          </div>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="tab-header">
+            <h2>I Miei Amici</h2>
+            <p>
+              {{ friends.length }} amico{{ friends.length === 1 ? "" : "i" }}
+            </p>
+          </div>
+
+<!-- Friends Grid -->
+<div class="friends-grid" *ngIf="friends.length > 0">
+  <div
+    class="friend-card"
+    *ngFor="let friend of displayedFriends"
+    (click)="goToUserProfile(friend.user.id)"
+  >
+    <div class="friend-avatar-wrap">
+      <img
+        *ngIf="friend.user.profileImageUrl"
+        [src]="friend.user.profileImageUrl"
+        [alt]="friend.user.firstName"
+        class="avatar-img"
+      />
+      <mat-icon *ngIf="!friend.user.profileImageUrl">account_circle</mat-icon>
+    </div>
+    <h3>{{ friend.user.firstName || 'Utente' }} {{ friend.user.lastName || '' }}</h3>
+    <button mat-icon-button class="remove-btn" (click)="removeFriend(friend, $event)">
+      <mat-icon>person_remove</mat-icon>
+    </button>
+  </div>
+</div>
+
+<!-- Pagination amici -->
+<div class="friends-pagination" *ngIf="friends.length > friendsPageSize">
+  <button mat-icon-button [disabled]="!hasFriendsPrevPage" (click)="friendsPrevPage()">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  <span>{{ friendsPage + 1 }} / {{ friendsTotalPages }}</span>
+  <button mat-icon-button [disabled]="!hasFriendsNextPage" (click)="friendsNextPage()">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>
+
+          <!-- No Friends -->
+          <div class="empty-state" *ngIf="friends.length === 0">
+            <div class="empty-icon">
+              <mat-icon>people_outline</mat-icon>
+            </div>
+            <h3>Nessun amico ancora</h3>
+            <p>Cerca utenti nella tab "Cerca" per aggiungere amici</p>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- ======================== -->
+      <!-- TAB 4: EVENTI AMICI      -->
+      <!-- ======================== -->
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <div class="tab-label">
+            <mat-icon>event</mat-icon>
+            <span>Eventi</span>
+          </div>
+        </ng-template>
+
+        <div class="tab-content">
+          <div class="tab-header">
+            <h2>Eventi dei Tuoi Amici</h2>
+            <p>Scopri dove vanno i tuoi amici</p>
+          </div>
+
+          <!-- Events List -->
+          <div class="events-list" *ngIf="friendsEvents.length > 0">
+            <div
+              class="event-card"
+              *ngFor="let item of friendsEvents"
+              (click)="goToEvent(item.eventId)"
+            >
+              <div class="event-image">
+                <img
+                  [src]="
+                    item.event.imageUrl || 'https://via.placeholder.com/400x200'
+                  "
+                  [alt]="item.event.title"
+                />
+                <div class="image-overlay"></div>
+              </div>
+
+              <div class="event-body">
+                <div class="event-info">
+                  <h3>{{ item.event.title }}</h3>
+                  <div class="event-meta">
+                    <div class="meta-item">
+                      <mat-icon>event</mat-icon>
+                      <span>{{
+                        item.event.startDate | date: "d MMM yyyy" : "" : "it-IT"
+                      }}</span>
+                    </div>
+                    <div class="meta-item">
+                      <mat-icon>place</mat-icon>
+                      <span
+                        >{{ item.event.venue.name }},
+                        {{ item.event.venue.city }}</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="friend-chip">
+                  <mat-icon>person</mat-icon>
+                  <span>{{ item.friend.firstName || item.friend.email }}</span>
+                  <div
+                    class="participation-badge"
+                    [ngClass]="{
+                      going: item.status === 1,
+                      interested: item.status === 0,
+                      notgoing: item.status === 2,
+                    }"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Events -->
+          <div class="empty-state" *ngIf="friendsEvents.length === 0">
+            <div class="empty-icon">
+              <mat-icon>event_busy</mat-icon>
+            </div>
+            <h3>Nessun evento</h3>
+            <p>I tuoi amici non partecipano ancora a nessun evento</p>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

@@ -1,0 +1,723 @@
+@import "variables";
+
+// ============================================
+// EVENT DETAIL — REGIA
+// ============================================
+
+.detail-wrapper {
+  padding-top: $navbar-height;
+  min-height: 100vh;
+  background: $bg;
+}
+
+// ── HERO ───────────────────────────────────
+.hero-header {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  border-bottom: 1px solid $border;
+
+  @media (max-width: $breakpoint-md) { height: 240px; }
+
+  .hero-image {
+    width: 100%; height: 100%;
+
+    img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        transparent 30%, rgba($ink, 0.75) 100%);
+    }
+  }
+
+  .back-btn {
+    position: absolute;
+    top: $space-5; left: $space-5;
+    z-index: 10;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: $surface;
+    border: none;
+    cursor: pointer;
+    transition: background $transition-fast;
+
+    mat-icon { color: $ink; font-size: 20px; width: 20px; height: 20px; }
+    &:hover { background: $bg-off; }
+  }
+
+  .hero-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: $space-6 $space-8;
+
+    .title-container {
+      @include page-container;
+      padding-bottom: 0;
+      padding-top: 0;
+
+      h1 {
+        font-family: $font-display;
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-extrabold;
+        color: $surface;
+        margin: 0 0 $space-3 0;
+        letter-spacing: -0.03em;
+        line-height: $line-height-tight;
+
+        @media (max-width: $breakpoint-md) { font-size: $font-size-2xl; }
+      }
+
+      .category-badge {
+        @include label-caps;
+        display: inline-block;
+        padding: 3px 8px;
+        background: rgba($surface, 0.15);
+        border: 1px solid rgba($surface, 0.3);
+        color: rgba($surface, 0.9);
+      }
+    }
+  }
+}
+
+// ── CONTENT ────────────────────────────────
+.content-wrapper {
+  @include page-container;
+  padding-top: $space-8;
+  padding-bottom: $space-16;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: $space-8;
+  align-items: flex-start;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+// ── INFO CARD ──────────────────────────────
+.info-card {
+  background: $surface;
+  border: 1px solid $border;
+
+  .info-section {
+    padding: $space-6;
+    border-bottom: 1px solid $border;
+    &:last-child { border-bottom: none; }
+  }
+
+  .info-row {
+    display: flex;
+    gap: $space-4;
+    align-items: flex-start;
+
+    .info-icon {
+      width: 40px; height: 40px;
+      background: $bg-off;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid $border;
+
+      mat-icon { color: $ink-2; font-size: 20px; width: 20px; height: 20px; }
+    }
+
+    .info-content {
+      flex: 1;
+
+      h3 { @include label-caps; margin: 0 0 $space-2 0; }
+
+      .primary-info {
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $ink;
+        margin: 0 0 $space-1 0;
+        @include mono-num;
+      }
+
+      .secondary-info {
+        font-size: $font-size-sm;
+        color: $ink-3;
+        margin: 0;
+      }
+
+      .map-btn {
+        margin-top: $space-3;
+        @include button-secondary;
+        font-size: $font-size-sm;
+        display: inline-flex;
+        align-items: center;
+        gap: $space-2;
+        padding: $space-2 $space-4;
+
+        mat-icon { font-size: 16px; width: 16px; height: 16px; }
+      }
+    }
+  }
+
+  .divider { height: 1px; background: $border; margin: 0; }
+
+  .section-title {
+    @include label-caps;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin: 0 0 $space-4 0;
+    font-size: $font-size-xs;
+
+    mat-icon { font-size: 14px; width: 14px; height: 14px; color: $ink-3; }
+  }
+
+  .description-text {
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    color: $ink-2;
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  .additional-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    padding-top: $space-4;
+
+    .info-badge {
+      display: flex;
+      align-items: center;
+      gap: $space-2;
+      padding: $space-2 $space-3;
+      background: $bg-off;
+      border: 1px solid $border;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $ink-2;
+      transition: border-color $transition-fast;
+
+      &:hover { border-color: $ink-3; }
+
+      mat-icon { color: $ink-3; font-size: 16px; width: 16px; height: 16px; }
+    }
+  }
+}
+
+// ── REVIEWS CARD ───────────────────────────
+.reviews-card {
+  background: $surface;
+  border: 1px solid $border;
+  border-top: none;
+  padding: $space-6;
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    margin-bottom: $space-5;
+    padding-bottom: $space-4;
+    border-bottom: 1px solid $border;
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: $space-2;
+      font-family: $font-display;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $ink;
+      margin: 0;
+
+      mat-icon { color: $warning; font-size: 20px; width: 20px; height: 20px; }
+    }
+
+    .review-count { font-size: $font-size-sm; color: $ink-3; }
+  }
+
+  .average-rating-box {
+    display: flex;
+    align-items: center;
+    gap: $space-5;
+    padding: $space-5;
+    background: $bg-off;
+    border: 1px solid $border;
+    margin-bottom: $space-5;
+
+    .rating-number {
+      font-family: $font-mono;
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-extrabold;
+      color: $ink;
+      line-height: 1;
+    }
+
+    .rating-stars {
+      display: flex;
+      gap: 2px;
+
+      mat-icon {
+        font-size: 20px; width: 20px; height: 20px;
+        color: $border-strong;
+        &.filled { color: $warning; }
+      }
+    }
+  }
+
+  .add-review-btn {
+    width: 100%;
+    @include button-primary;
+    padding: $space-3;
+    font-size: $font-size-sm;
+    margin-bottom: $space-5;
+    display: flex; align-items: center; justify-content: center;
+    gap: $space-2;
+
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  }
+
+  .user-review-badge {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    background: $success-soft;
+    border: 1px solid rgba($success, 0.3);
+    margin-bottom: $space-5;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $success;
+
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+  }
+
+  .review-form-card {
+    background: $bg-off;
+    border: 1px solid $border;
+    padding: $space-5;
+    margin-bottom: $space-5;
+
+    h3, h4 {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $ink;
+      margin: 0 0 $space-4 0;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: $space-3;
+      margin-top: $space-4;
+
+      button {
+        padding: $space-2 $space-5;
+        font-weight: $font-weight-semibold;
+        &[mat-stroked-button] { @include button-secondary; }
+        &[mat-flat-button]    { @include button-primary; }
+      }
+    }
+  }
+
+  .reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    .review-item {
+      padding: $space-5;
+      border-bottom: 1px solid $border;
+      position: relative;
+      transition: background $transition-fast;
+
+      &:last-child { border-bottom: none; }
+      &:hover { background: $bg-off; }
+
+      .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $space-3;
+
+        .reviewer-info {
+          display: flex;
+          align-items: center;
+          gap: $space-3;
+
+          .reviewer-avatar {
+            width: 36px; height: 36px;
+            background: $ink;
+            display: flex; align-items: center; justify-content: center;
+
+            mat-icon { font-size: 20px; width: 20px; height: 20px; color: $surface; }
+          }
+
+          .reviewer-details {
+            strong { font-size: $font-size-sm; font-weight: $font-weight-semibold; color: $ink; display: block; }
+            small  { font-size: $font-size-xs; color: $ink-3; }
+          }
+        }
+
+        .review-rating {
+          display: flex; gap: 2px;
+          mat-icon { font-size: 14px; width: 14px; height: 14px; color: $border-strong; &.filled { color: $warning; } }
+        }
+      }
+
+      .review-text {
+        font-size: $font-size-sm;
+        line-height: $line-height-relaxed;
+        color: $ink-2;
+        margin: 0;
+      }
+
+      .review-actions {
+        position: absolute;
+        top: $space-5; right: $space-5;
+        display: flex; gap: $space-1;
+
+        button {
+          width: 32px; height: 32px;
+          display: flex; align-items: center; justify-content: center;
+          background: $surface !important;
+          border: 1px solid $border;
+          cursor: pointer;
+          transition: border-color $transition-fast;
+
+          mat-icon { font-size: 16px; width: 16px; height: 16px; }
+          &:first-child mat-icon { color: $ink; }
+          &:last-child  mat-icon { color: $signal; }
+          &:hover { border-color: $ink-3; }
+        }
+      }
+
+      .review-edit-form {
+        margin-top: $space-4;
+        padding-top: $space-4;
+        border-top: 1px solid $border;
+      }
+    }
+  }
+
+  .no-reviews {
+    text-align: center;
+    padding: $space-10 $space-6;
+
+    mat-icon { font-size: 48px; width: 48px; height: 48px; color: $ink-4; display: block; margin: 0 auto $space-4; }
+    p { font-size: $font-size-sm; color: $ink-3; margin: 0; }
+  }
+}
+
+// ── SIDEBAR ────────────────────────────────
+.sidebar-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: sticky;
+  top: calc($navbar-height + $space-4);
+
+  @media (max-width: $breakpoint-lg) {
+    position: static;
+    order: -1;
+  }
+}
+
+// ── ACTION CARD ────────────────────────────
+.action-card {
+  background: $surface;
+  border: 1px solid $border;
+  margin-bottom: $space-4;
+
+  .price-section {
+    padding: $space-5;
+    border-bottom: 1px solid $border;
+
+    .price-badge {
+      background: $ink;
+      padding: $space-5;
+      text-align: center;
+
+      .price {
+        font-family: $font-mono;
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-extrabold;
+        color: $surface;
+        letter-spacing: -0.02em;
+      }
+    }
+
+    .free-badge {
+      background: $success-soft;
+      border: 1px solid rgba($success, 0.3);
+      padding: $space-4;
+      text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      gap: $space-3;
+
+      mat-icon { color: $success; font-size: 24px; width: 24px; height: 24px; }
+      span {
+        font-family: $font-display;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-extrabold;
+        color: $success;
+        letter-spacing: 0.05em;
+      }
+    }
+  }
+
+  .participate-section {
+    padding: $space-5;
+    border-bottom: 1px solid $border;
+
+    .participate-options {
+      display: flex;
+      flex-direction: column;
+      gap: $space-2;
+
+      .participate-btn {
+        width: 100%;
+        padding: $space-3;
+        border: none;
+        font-family: $font-family;
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-sm;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        gap: $space-2;
+        transition: background $transition-fast;
+
+        mat-icon { font-size: 18px; width: 18px; height: 18px; }
+
+        &.going { background: $ink; color: $surface; &:hover { background: $ink-2; } }
+
+        &.interested {
+          background: $warning-soft;
+          color: $warning;
+          border: 1px solid rgba($warning, 0.3);
+          &:hover { background: darken($warning-soft, 4%); }
+        }
+      }
+    }
+
+    .participate-active {
+      display: flex;
+      align-items: center;
+      gap: $space-3;
+      padding: $space-3 $space-4;
+      background: $bg-off;
+      border: 1px solid $border;
+
+      .current-status {
+        flex: 1;
+        display: flex; align-items: center; gap: $space-2;
+        font-weight: $font-weight-semibold;
+        font-size: $font-size-sm;
+        mat-icon { font-size: 20px; width: 20px; height: 20px; }
+        &.status-1 { color: $success; }
+        &.status-0 { color: $warning; }
+      }
+
+      .remove-participation-btn {
+        width: 32px; height: 32px;
+        display: flex; align-items: center; justify-content: center;
+        background: $error-soft !important;
+        border: 1px solid rgba($error, 0.2);
+        cursor: pointer;
+
+        mat-icon { color: $error; font-size: 16px; width: 16px; height: 16px; }
+        &:hover { background: darken($error-soft, 4%) !important; }
+      }
+    }
+
+    .participation-hint {
+      font-size: $font-size-xs;
+      color: $ink-3;
+      text-align: center;
+      margin: $space-2 0 0 0;
+    }
+  }
+
+  .share-btn {
+    width: 100%;
+    @include button-secondary;
+    padding: $space-3;
+    margin: $space-5;
+    width: calc(100% - #{$space-10});
+    display: flex; align-items: center; justify-content: center;
+    gap: $space-2;
+  }
+
+  .stats-section {
+    padding: $space-5;
+    border-top: 1px solid $border;
+
+    .stats-header {
+      display: flex; align-items: center; gap: $space-2;
+      margin-bottom: $space-4;
+
+      mat-icon { color: $ink-3; font-size: 16px; width: 16px; height: 16px; }
+      h3 { @include label-caps; margin: 0; }
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: $space-4;
+      padding: $space-3;
+      border-bottom: 1px solid $border;
+
+      &:last-of-type { border-bottom: none; }
+
+      mat-icon { color: $ink-3; font-size: 20px; width: 20px; height: 20px; }
+
+      .stat-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .stat-value {
+          @include mono-num;
+          font-size: $font-size-xl;
+          font-weight: $font-weight-extrabold;
+          color: $ink;
+          line-height: 1;
+          display: block;
+        }
+        .stat-label {
+          @include label-caps;
+          display: block;
+        }
+      }
+    }
+
+    .participants-toggle {
+      width: 100%;
+      @include button-secondary;
+      padding: $space-2;
+      margin-top: $space-3;
+      font-size: $font-size-xs;
+    }
+  }
+
+  .participants-section {
+    border-top: 1px solid $border;
+    padding: $space-5;
+
+    h3 {
+      @include label-caps;
+      display: flex; align-items: center; gap: $space-2;
+      margin: 0 0 $space-4 0;
+      mat-icon { font-size: 14px; width: 14px; height: 14px; color: $ink-3; }
+    }
+
+    .participant-item {
+      display: flex;
+      align-items: center;
+      gap: $space-3;
+      padding: $space-3;
+      border-bottom: 1px solid $border;
+      cursor: pointer;
+      transition: background $transition-fast;
+
+      &:last-child { border-bottom: none; }
+      &:hover { background: $bg-off; }
+
+      .participant-avatar {
+        font-size: 32px; width: 32px; height: 32px; color: $ink-3;
+      }
+
+      .participant-details {
+        flex: 1;
+        strong { font-size: $font-size-sm; font-weight: $font-weight-semibold; color: $ink; display: block; }
+        small  { font-size: $font-size-xs; color: $ink-3; }
+
+        .status-badge {
+          @include label-caps;
+          display: inline-block;
+          margin-top: 2px;
+          padding: 1px 6px;
+
+          &.going      { color: $success; border: 1px solid rgba($success, 0.3); background: $success-soft; }
+          &.interested { color: $warning; border: 1px solid rgba($warning, 0.3); background: $warning-soft; }
+          &.notgoing   { color: $error;   border: 1px solid rgba($error, 0.3);   background: $error-soft; }
+        }
+      }
+    }
+  }
+}
+
+// ── VENUE CARD ─────────────────────────────
+.venue-card {
+  background: $surface;
+  border: 1px solid $border;
+  cursor: pointer;
+  transition: border-color $transition-fast;
+
+  &:hover { border-color: $ink-3; }
+
+  .venue-header {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-5;
+    border-bottom: 1px solid $border;
+
+    mat-icon { color: $ink-3; font-size: 18px; width: 18px; height: 18px; }
+    h3 { @include label-caps; margin: 0; }
+  }
+
+  .venue-image {
+    width: 100%; height: 160px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid $border;
+  }
+
+  h4 {
+    font-family: $font-display;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $ink;
+    margin: 0;
+    padding: $space-5 $space-5 $space-2;
+  }
+
+  .venue-description {
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+    color: $ink-3;
+    margin: 0;
+    padding: 0 $space-5 $space-4;
+  }
+
+  .venue-contact {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-3 $space-5;
+    border-top: 1px solid $border;
+    transition: background $transition-fast;
+
+    &:hover { background: $bg-off; }
+
+    mat-icon { color: $ink-3; font-size: 16px; width: 16px; height: 16px; }
+
+    span, a {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+    }
+
+    span { color: $ink-2; }
+    a { color: $ink; text-decoration: underline; text-underline-offset: 2px; &:hover { color: $signal; } }
+  }
+}

@@ -1,0 +1,74 @@
+<!-- Navbar Moderna -->
+<app-navbar></app-navbar>
+
+<div class="map-container">
+
+  <!-- Map -->
+  <div class="map-wrapper">
+    <div
+      leaflet
+      [leafletOptions]="options"
+      (leafletMapReady)="onMapReady($event)"
+      class="leaflet-map"
+    ></div>
+
+    <!-- Selected Event Card (iOS-style) -->
+    <div class="event-card-overlay" *ngIf="selectedEvent">
+      <div class="event-card">
+
+        <!-- Close Button -->
+        <button mat-icon-button class="close-btn" (click)="closeEventCard()">
+          <mat-icon>close</mat-icon>
+        </button>
+
+        <!-- Image with Gradient Overlay -->
+        <div class="event-image">
+          <img
+            [src]="selectedEvent.imageUrl || 'https://via.placeholder.com/400x200'"
+            [alt]="selectedEvent.title"
+          />
+          <div class="image-gradient"></div>
+
+          <!-- Price Badge on Image -->
+          <div class="price-badge" *ngIf="selectedEvent.price">
+            <mat-icon>euro</mat-icon>
+            <span>{{ selectedEvent.price | currency: 'EUR' : 'symbol' : '1.0-0' }}</span>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="event-content">
+          <h2 class="event-title">{{ selectedEvent.title }}</h2>
+
+          <div class="event-meta">
+            <div class="meta-item">
+              <mat-icon>event</mat-icon>
+              <span>{{ selectedEvent.startDate | date: 'd MMM yyyy, HH:mm' : '' : 'it-IT' }}</span>
+            </div>
+
+            <div class="meta-item">
+              <mat-icon>place</mat-icon>
+              <span>{{ venueDisplay }}</span>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          <button
+            mat-flat-button
+            class="details-btn"
+            (click)="goToEvent(selectedEvent.id)"
+          >
+            <mat-icon>visibility</mat-icon>
+            Vedi Dettagli
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-overlay" *ngIf="loading">
+      <div class="spinner-custom"></div>
+      <p>Caricamento mappa...</p>
+    </div>
+  </div>
+</div>

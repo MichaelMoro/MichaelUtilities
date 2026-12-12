@@ -1,0 +1,243 @@
+@import "variables";
+
+// ============================================
+// TOPBAR — 2Night, mobile-first
+// ============================================
+
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: $z-fixed;
+  height: $navbar-height;
+  background: $bg;
+  border-bottom: 1px solid $border;
+  // Sottile glow viola sotto la topbar
+  box-shadow: 0 1px 0 $border, 0 2px 20px rgba($accent-purple, 0.15);
+
+  &__inner {
+    @include page-container;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+
+    @media (min-width: $breakpoint-md) { gap: $space-6; }
+  }
+
+  // ── Brand ──────────────────────────────
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    text-decoration: none;
+    color: $ink;
+    flex-shrink: 0;
+  }
+
+  &__logo-full {
+    height: 32px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+    // Il rect del SVG ha lo stesso colore dello sfondo — si fonde perfettamente
+  }
+
+  // ── Nav links — solo tablet/desktop ────
+  &__nav {
+    display: none;
+    align-items: center;
+    flex: 1;
+
+    @media (min-width: $breakpoint-md) { display: flex; }
+  }
+
+  &__link {
+    padding: 0 $space-4;
+    height: $navbar-height;
+    display: flex;
+    align-items: center;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $ink-3;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color $transition-fast, border-color $transition-fast;
+    white-space: nowrap;
+
+    &:hover { color: $ink; }
+    &--active {
+      color: $accent-cyan;
+      border-bottom-color: $accent-cyan;
+    }
+  }
+
+  // ── Actions ────────────────────────────
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  // ── Icon buttons ───────────────────────
+  &__icon-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: $ink-3;
+    cursor: pointer;
+    transition: color $transition-fast, background $transition-fast;
+    text-decoration: none;
+    position: relative;
+    flex-shrink: 0;
+    gap: $space-1;
+    border-radius: 4px;
+
+    mat-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+    }
+
+    &:hover {
+      color: $accent-cyan;
+      background: rgba($accent-cyan, 0.08);
+    }
+
+    &--active { color: $accent-cyan; }
+
+    &__label {
+      display: none;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      white-space: nowrap;
+
+      @media (min-width: $breakpoint-md) { display: inline; }
+    }
+
+    &--create,
+    &--logout {
+      @media (min-width: $breakpoint-md) {
+        width: auto;
+        padding: 0 $space-3;
+      }
+    }
+
+    // "Crea" — magenta neon
+    &--create {
+      color: $signal;
+      &:hover { color: $signal; background: rgba($signal, 0.1); box-shadow: 0 0 10px rgba($signal, 0.2); }
+    }
+
+    &--mobile-only {
+      @media (min-width: $breakpoint-md) { display: none; }
+    }
+
+    // Notification badge
+    &[data-count]::after {
+      content: attr(data-count);
+      position: absolute;
+      top: 5px; right: 5px;
+      min-width: 14px;
+      height: 14px;
+      background: $signal;
+      color: #fff;
+      font-family: $font-mono;
+      font-size: 9px;
+      font-weight: $font-weight-bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2px;
+      line-height: 1;
+      border-radius: 2px;
+    }
+  }
+
+  // ── Accedi button ───────────────────────
+  &__btn {
+    height: 34px;
+    padding: 0 $space-4;
+    font-family: $font-family;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    border: none;
+    transition: background $transition-fast, box-shadow $transition-fast;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    border-radius: 3px;
+
+    &--solid {
+      background: $signal;
+      color: #fff;
+      &:hover { background: $signal-dark; box-shadow: 0 0 12px rgba($signal, 0.35); }
+    }
+
+    &--ghost {
+      background: transparent;
+      color: $ink-3;
+      border: 1px solid $border;
+      &:hover { color: $ink; border-color: $accent-purple; }
+    }
+  }
+}
+
+// ============================================
+// BOTTOM BAR — mobile only
+// ============================================
+
+.bottombar {
+  display: flex;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 60px;
+  background: #F4F2EC;
+  border-top: 1px solid #D4D2C8;
+  align-items: stretch;
+
+  @media (min-width: 768px) { display: none; }
+
+  &__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: #898980;
+    cursor: pointer;
+    padding: 4px 0;
+    min-width: 0;
+
+    mat-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    span {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    &:hover, &--active { color: #111210; }
+
+    &--create {
+      color: #FF4500;
+      mat-icon { font-size: 28px; width: 28px; height: 28px; }
+      &:hover { color: darken(#FF4500, 10%); }
+    }
+  }
+}

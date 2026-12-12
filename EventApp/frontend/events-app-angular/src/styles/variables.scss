@@ -1,0 +1,290 @@
+// ============================================
+// 2Night — Design System
+// Dark / Neon — logo palette
+// ============================================
+
+// ── PALETTE ────────────────────────────────
+$bg:          #0B0914;   // sfondo profondo del logo
+$bg-off:      #130E20;   // leggermente più chiaro
+$surface:     #1A1226;   // card, pannelli
+$surface-2:   #211832;   // elevazione secondaria
+
+$ink:         #FFFFFF;   // testo principale (invertito su dark)
+$ink-2:       #D4C8F0;   // testo secondario
+$ink-3:       #8B7FAA;   // muted
+$ink-4:       #4A3F66;   // molto muted
+
+$border:      #2D2240;   // hairline scuro
+$border-strong: #4A3F66; // bordo più visibile
+
+// Accenti neon — dal logo
+$signal:      #FF007F;   // magenta neon — CTA primario
+$signal-soft: #2A0018;   // soft bg per segnale
+$signal-dark: #CC0066;   // hover segnale
+
+$accent-purple: #7926CA; // viola logo
+$accent-cyan:   #00DFD8; // ciano logo
+
+$success:     #00DFD8;   // usa il ciano come successo
+$success-soft: #002A29;
+$warning:     #FFB800;
+$warning-soft: #2A2200;
+$error:       #FF007F;   // usa il magenta come errore
+$error-soft:  #2A0018;
+
+// ── TYPOGRAPHY ─────────────────────────────
+$font-display: "Space Grotesk", "Inter", -apple-system, sans-serif;
+$font-family:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-mono:    "JetBrains Mono", "Fira Code", "Consolas", monospace;
+
+$font-size-xs:   0.6875rem; // 11px
+$font-size-sm:   0.8125rem; // 13px
+$font-size-base: 0.9375rem; // 15px
+$font-size-md:   1rem;      // 16px
+$font-size-lg:   1.125rem;  // 18px
+$font-size-xl:   1.375rem;  // 22px
+$font-size-2xl:  1.75rem;   // 28px
+$font-size-3xl:  2.25rem;   // 36px
+$font-size-4xl:  3rem;      // 48px
+$font-size-5xl:  4rem;      // 64px
+
+$font-weight-normal:    400;
+$font-weight-medium:    500;
+$font-weight-semibold:  600;
+$font-weight-bold:      700;
+$font-weight-extrabold: 800;
+
+$line-height-tight:   1.1;
+$line-height-snug:    1.3;
+$line-height-normal:  1.5;
+$line-height-relaxed: 1.65;
+
+// ── SPACING ────────────────────────────────
+$space-1:  0.25rem;   // 4px
+$space-2:  0.5rem;    // 8px
+$space-3:  0.75rem;   // 12px
+$space-4:  1rem;      // 16px
+$space-5:  1.25rem;   // 20px
+$space-6:  1.5rem;    // 24px
+$space-8:  2rem;      // 32px
+$space-10: 2.5rem;    // 40px
+$space-12: 3rem;      // 48px
+$space-16: 4rem;      // 64px
+$space-20: 5rem;      // 80px
+
+// ── BORDER RADIUS ──────────────────────────
+// Neo-brutalismo: spigoli vivi di default
+$radius-none: 0;
+$radius-xs:   2px;
+$radius-sm:   4px;
+$radius-md:   0;    // container e card → 0 di default
+$radius-lg:   0;
+$radius-xl:   0;
+$radius-2xl:  0;
+$radius-full: 9999px;  // solo pill/badge
+
+// ── OMBRE ──────────────────────────────────
+// Minimal — usiamo bordi invece di ombre diffuse
+$shadow-none: none;
+$shadow-xs:   0 1px 2px rgba(17,18,16,0.06);
+$shadow-sm:   0 2px 4px rgba(17,18,16,0.08);
+$shadow-md:   0 4px 12px rgba(17,18,16,0.1);
+$shadow-lg:   0 8px 24px rgba(17,18,16,0.12);
+$shadow-xl:   0 16px 48px rgba(17,18,16,0.14);
+
+$shadow-card: $shadow-xs;
+$shadow-card-hover: $shadow-md;
+$shadow-drawer: 4px 0 32px rgba(17,18,16,0.12);
+$shadow-dropdown: 0 4px 16px rgba(17,18,16,0.1);
+
+// ── TRANSIZIONI ────────────────────────────
+$transition-fast:   100ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base:   160ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow:   240ms cubic-bezier(0.4, 0, 0.2, 1);
+
+// ── Z-INDEX ────────────────────────────────
+$z-dropdown: 100;
+$z-sticky:   200;
+$z-fixed:    300;
+$z-backdrop: 400;
+$z-modal:    500;
+$z-drawer:   600;
+$z-tooltip:  700;
+
+// ── BREAKPOINTS ────────────────────────────
+$breakpoint-sm:  640px;
+$breakpoint-md:  768px;
+$breakpoint-lg:  1024px;
+$breakpoint-xl:  1280px;
+$breakpoint-2xl: 1536px;
+
+// ── LAYOUT ─────────────────────────────────
+$navbar-height: 56px;
+$page-max-width: 1320px;
+$page-pad: $space-6;
+$drawer-width: 420px;
+
+// ── STATUS COLORS ──────────────────────────
+$status-draft:     ($ink-4, $border);
+$status-published: ($ink, $ink);
+$status-cancelled: ($signal, $signal-soft);
+$status-completed: ($ink-3, $border);
+
+// ── MIXINS ─────────────────────────────────
+@mixin sm { @media (min-width: $breakpoint-sm) { @content; } }
+@mixin md { @media (min-width: $breakpoint-md) { @content; } }
+@mixin lg { @media (min-width: $breakpoint-lg) { @content; } }
+@mixin xl { @media (min-width: $breakpoint-xl) { @content; } }
+
+@mixin page-container {
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 0 $page-pad;
+}
+
+@mixin mono-num {
+  font-family: $font-mono;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.01em;
+}
+
+@mixin label-caps {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $ink-3; // muted neon su dark
+}
+
+@mixin hairline-border($side: 'all', $color: $border) {
+  @if $side == 'all'    { border: 1px solid $color; }
+  @if $side == 'top'    { border-top: 1px solid $color; }
+  @if $side == 'bottom' { border-bottom: 1px solid $color; }
+  @if $side == 'left'   { border-left: 1px solid $color; }
+  @if $side == 'right'  { border-right: 1px solid $color; }
+}
+
+@mixin focus-ring {
+  outline: 2px solid $signal;
+  outline-offset: 2px;
+}
+
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ── LEGACY ALIASES ─────────────────────────
+// (per componenti non ancora riscritti — rimuovere gradualmente)
+$font-family-display: $font-display;
+$shadow-2xl:    0 25px 50px -12px rgba($ink, 0.25);
+$shadow-glow:   0 0 40px rgba($signal, 0.3);
+$gradient-cool: linear-gradient(135deg, #2563EB 0%, #1E40AF 100%);
+$gradient-glass: rgba(255,255,255,0.9);
+$gradient-dark: linear-gradient(135deg, $ink 0%, $ink-2 100%);
+
+// Legacy aliases (per compatibilità con componenti non ancora riscritti)
+$primary: $accent-purple;
+$primary-50: rgba($accent-purple, 0.1);
+$primary-dark: darken($accent-purple, 10%);
+$primary-light: lighten($accent-purple, 15%);
+$accent: $accent-cyan;
+$bg-base: $bg;
+$bg-elevated: $surface;
+$bg-subtle: $surface-2;
+$bg-muted: $bg-off;
+$text-primary: $ink;
+$text-secondary: $ink-2;
+$text-muted: $ink-3;
+$text-inverse: $bg;
+$gray-50: $bg-off;
+$gray-100: $bg-off;
+$gray-200: $border;
+$gray-300: $border-strong;
+$gray-400: $ink-4;
+$gray-500: $ink-3;
+$gray-600: $ink-2;
+$gray-700: $ink;
+$gray-800: $ink;
+$gray-900: $ink;
+$success-50: $success-soft;
+$success-500: $success;
+$success-600: darken($success, 8%);
+$warning-50: $warning-soft;
+$warning-500: $warning;
+$warning-600: darken($warning, 8%);
+$error-50: $error-soft;
+$error-500: $error;
+$error-600: darken($error, 8%);
+$info-50: #EEF2FF;
+$info-500: #3B61D4;
+$info-600: #2E52C2;
+// Palette intermediate shades (legacy)
+$primary-100: lighten($signal-soft, 2%);
+$primary-200: mix($signal-soft, $signal, 70%);
+$primary-300: mix($signal-soft, $signal, 40%);
+$primary-400: mix($signal, $signal-dark, 70%);
+
+$error-100: lighten($error-soft, 2%);
+$error-200: mix($error-soft, $error, 60%);
+
+$info-100: lighten($info-50, 2%);
+$info-200: mix($info-50, $info-500, 60%);
+$info-300: mix($info-50, $info-500, 30%);
+
+$gradient-primary: linear-gradient(135deg, $signal, $signal-dark);
+$gradient-primary-hover: linear-gradient(135deg, $signal-dark, darken($signal-dark, 8%));
+$gradient-mesh: none;
+$gradient-warm: $signal;
+$shadow-primary: 0 4px 16px rgba($signal, 0.3);
+$radius-full-compat: $radius-full;
+
+// Material compat
+@mixin glass { background: rgba(255,255,255,0.9); border: 1px solid $border; }
+@mixin glass-dark { background: rgba(255,255,255,0.7); border: 1px solid $border; }
+@mixin gradient-text { color: $signal; }
+@mixin card-base {
+  background: $surface;
+  border: 1px solid $border;
+  transition: border-color $transition-base, box-shadow $transition-base;
+  &:hover { border-color: $border-strong; box-shadow: $shadow-md; }
+}
+@mixin button-primary {
+  background: $signal;
+  color: #fff;
+  border: none;
+  font-weight: $font-weight-semibold;
+  padding: $space-3 $space-6;
+  cursor: pointer;
+  transition: background $transition-fast, box-shadow $transition-fast;
+  &:hover { background: $signal-dark; box-shadow: 0 0 16px rgba($signal, 0.4); }
+}
+@mixin button-secondary {
+  background: transparent;
+  color: $ink;
+  border: 1px solid $border-strong;
+  font-weight: $font-weight-medium;
+  padding: $space-3 $space-6;
+  cursor: pointer;
+  transition: border-color $transition-fast, background $transition-fast;
+  &:hover { border-color: $accent-purple; background: rgba($accent-purple, 0.08); }
+}
+@mixin input-base {
+  background: $bg-off;
+  border: 1px solid $border;
+  color: $ink;
+  padding: $space-3 $space-4;
+  font-size: $font-size-base;
+  transition: border-color $transition-fast;
+  &:focus { outline: none; border-color: $accent-purple; }
+  &::placeholder { color: $ink-3; }
+}

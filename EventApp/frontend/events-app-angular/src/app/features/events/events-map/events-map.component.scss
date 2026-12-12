@@ -1,0 +1,245 @@
+@import "variables";
+
+// ============================================
+// EVENTS MAP PAGE - Modern Design
+// ============================================
+
+.map-wrapper {
+  padding-top: 65px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $bg-base;
+}
+
+// ── MAP HEADER ─────────────────────────────
+.map-header {
+  @include glass;
+  padding: $space-4 $space-6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  z-index: $z-sticky;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $space-3 $space-4;
+    flex-wrap: wrap;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+
+    mat-icon {
+      color: $primary;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+
+    h1 {
+      font-family: $font-family-display;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      @include gradient-text;
+      margin: 0;
+
+      @media (max-width: $breakpoint-sm) {
+        font-size: $font-size-lg;
+      }
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    gap: $space-3;
+
+    .filter-btn {
+      @include button-secondary;
+      padding: $space-2 $space-4;
+      font-size: $font-size-sm;
+
+      &.active {
+        background: $primary-50 !important;
+        border-color: $primary !important;
+        color: $primary !important;
+      }
+    }
+
+    .locate-btn {
+      @include button-primary;
+      padding: $space-2 $space-4;
+    }
+  }
+}
+
+// ── MAP CONTAINER ──────────────────────────
+.map-container {
+  flex: 1;
+  position: relative;
+
+  #map {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ── FILTERS PANEL ──────────────────────────
+.filters-panel {
+  position: absolute;
+  top: $space-4;
+  left: $space-4;
+  z-index: $z-dropdown;
+  background: white;
+  border-radius: $radius-xl;
+  padding: $space-6;
+  box-shadow: $shadow-2xl;
+  width: 320px;
+  max-height: calc(100% - #{$space-8});
+  overflow-y: auto;
+  animation: slideInRight 0.3s ease-out;
+
+  @media (max-width: $breakpoint-md) {
+    width: calc(100% - #{$space-8});
+    left: $space-4;
+    right: $space-4;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-4;
+    padding-bottom: $space-4;
+    border-bottom: 2px solid $gray-100;
+
+    h3 {
+      font-family: $font-family-display;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: $radius-md !important;
+      background: $gray-100 !important;
+
+      &:hover {
+        background: $gray-200 !important;
+      }
+    }
+  }
+
+  .filter-section {
+    margin-bottom: $space-5;
+
+    label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $text-secondary;
+      margin-bottom: $space-2;
+      display: block;
+    }
+  }
+
+  .apply-btn {
+    width: 100%;
+    @include button-primary;
+    margin-top: $space-4;
+  }
+}
+
+// ── EVENT POPUP ────────────────────────────
+::ng-deep .leaflet-popup-content-wrapper {
+  border-radius: $radius-xl !important;
+  box-shadow: $shadow-xl !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+::ng-deep .leaflet-popup-content {
+  margin: 0 !important;
+  width: 280px !important;
+}
+
+.map-popup {
+  .popup-image {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+  }
+
+  .popup-content {
+    padding: $space-4;
+
+    h3 {
+      font-family: $font-family-display;
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+      color: $text-primary;
+      margin: 0 0 $space-2 0;
+      @include truncate(2);
+    }
+
+    .popup-date {
+      display: flex;
+      align-items: center;
+      gap: $space-2;
+      font-size: $font-size-sm;
+      color: $text-secondary;
+      margin-bottom: $space-3;
+
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        color: $primary;
+      }
+    }
+
+    .popup-btn {
+      width: 100%;
+      @include button-primary;
+      padding: $space-2;
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+// ── LOADING OVERLAY ────────────────────────
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-modal;
+
+  mat-spinner {
+    margin-bottom: $space-4;
+  }
+
+  p {
+    font-size: $font-size-base;
+    color: $text-secondary;
+  }
+}
+
+// ── ANIMATIONS ─────────────────────────────
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

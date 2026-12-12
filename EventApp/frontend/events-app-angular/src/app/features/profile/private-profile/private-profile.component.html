@@ -1,0 +1,406 @@
+<!-- Navbar Moderna -->
+<app-navbar></app-navbar>
+
+<div class="profile-wrapper" *ngIf="user">
+  <!-- Header con Gradient e Avatar -->
+  <div class="profile-header">
+    <!-- Avatar Section -->
+    <div class="avatar-section">
+      <div class="avatar-container">
+        <div class="avatar">
+          <mat-icon *ngIf="!editingAvatar && !user.profileImageUrl"
+            >account_circle</mat-icon
+          >
+          <img
+            *ngIf="!editingAvatar && user.profileImageUrl"
+            [src]="user.profileImageUrl"
+            alt="Avatar"
+          />
+        </div>
+
+        <button mat-fab class="edit-avatar-btn" (click)="toggleAvatarEdit()">
+          <mat-icon>{{ editingAvatar ? "close" : "edit" }}</mat-icon>
+        </button>
+      </div>
+
+      <!-- Avatar Upload (quando attivo) -->
+      <div class="avatar-upload-section" *ngIf="editingAvatar">
+        <app-image-upload
+          [currentImageUrl]="user.profileImageUrl"
+          [uploadType]="'user'"
+          (imageUploaded)="onAvatarUploaded($event)"
+        >
+        </app-image-upload>
+      </div>
+
+      <!-- User Info -->
+      <h1 class="user-name">
+        {{ user.firstName || "Utente" }} {{ user.lastName || "" }}
+      </h1>
+      <p class="user-email">{{ user.email }}</p>
+      <div class="role-badge" [ngClass]="getRoleColor()">
+        <mat-icon>{{ isLocal() ? "store" : "person" }}</mat-icon>
+        <span>{{ getRoleBadge() }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Container -->
+  <div class="profile-content">
+    <!-- Info Card -->
+    <div class="info-card">
+      <div class="card-header">
+        <div class="card-title">
+          <mat-icon>person</mat-icon>
+          <h2>Informazioni Profilo</h2>
+        </div>
+        <button mat-icon-button class="edit-btn" (click)="toggleProfileEdit()">
+          <mat-icon>{{ editingProfile ? "close" : "edit" }}</mat-icon>
+        </button>
+      </div>
+
+      <!-- View Mode -->
+      <div class="card-content" *ngIf="!editingProfile">
+        <div class="info-row">
+          <span class="label">
+            <mat-icon>email</mat-icon>
+            Email
+          </span>
+          <span class="value">{{ user.email }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">
+            <mat-icon>badge</mat-icon>
+            Nome
+          </span>
+          <span class="value">{{ user.firstName || "Non specificato" }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">
+            <mat-icon>badge</mat-icon>
+            Cognome
+          </span>
+          <span class="value">{{ user.lastName || "Non specificato" }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">
+            <mat-icon>place</mat-icon>
+            Città
+          </span>
+          <span class="value">{{ user.city || "Non specificata" }}</span>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div class="card-content" *ngIf="editingProfile">
+        <form [formGroup]="profileForm" class="edit-form">
+          <mat-form-field appearance="outline" class="modern-field">
+            <mat-label>Nome</mat-label>
+            <input matInput formControlName="firstName" placeholder="Mario" />
+            <mat-icon matPrefix>badge</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="modern-field">
+            <mat-label>Cognome</mat-label>
+            <input matInput formControlName="lastName" placeholder="Rossi" />
+            <mat-icon matPrefix>badge</mat-icon>
+          </mat-form-field>
+
+          <app-city-autocomplete formControlName="city"></app-city-autocomplete>
+        </form>
+      </div>
+
+      <!-- Actions -->
+      <div class="card-actions">
+        <button
+          mat-flat-button
+          color="primary"
+          class="save-btn"
+          (click)="saveProfile()"
+          *ngIf="editingProfile"
+        >
+          <mat-icon>save</mat-icon>
+          Salva Modifiche
+        </button>
+
+        <button mat-stroked-button class="logout-btn" (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Il Tuo Locale -->
+    <div class="venue-card" *ngIf="isLocal()">
+      <div class="venue-card-header">
+        <div class="section-title">
+          <mat-icon>store</mat-icon>
+          <h2>Il Tuo Locale</h2>
+        </div>
+        <button
+          mat-flat-button
+          class="create-btn"
+          *ngIf="!myVenue"
+          (click)="router.navigate(['/venues/create'])"
+        >
+          <mat-icon>add</mat-icon>
+          Crea Locale
+        </button>
+      </div>
+
+      <div
+        class="venue-preview"
+        *ngIf="myVenue"
+        (click)="goToVenueDetail(myVenue.id)"
+      >
+        <div class="venue-logo">
+          <img
+            *ngIf="myVenue.logoUrl"
+            [src]="myVenue.logoUrl"
+            [alt]="myVenue.name"
+          />
+          <mat-icon *ngIf="!myVenue.logoUrl">store</mat-icon>
+        </div>
+        <div class="venue-info">
+          <h3>{{ myVenue.name }}</h3>
+          <span><mat-icon>place</mat-icon>{{ myVenue.city }}</span>
+        </div>
+        <button
+          mat-icon-button
+          class="edit-venue-btn"
+          (click)="goToVenueEdit(myVenue.id, $event)"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Events Section for LOCAL -->
+    <div class="events-section" *ngIf="isLocal()">
+      <div class="section-header">
+        <div class="section-title">
+          <mat-icon>event</mat-icon>
+          <h2>I Miei Eventi</h2>
+        </div>
+        <button
+          mat-flat-button
+          color="primary"
+          class="create-btn"
+          (click)="goToCreateEvent()"
+        >
+          <mat-icon>add</mat-icon>
+          Crea Evento
+        </button>
+      </div>
+
+      <!-- Events Grid -->
+      <div class="events-grid" *ngIf="myEvents.length > 0">
+        <div class="event-card" *ngFor="let event of myEvents">
+          <div class="event-image" (click)="goToEvent(event.id)">
+            <img
+              [src]="event.imageUrl || 'https://via.placeholder.com/400x250'"
+              [alt]="event.title"
+            />
+            <div class="image-overlay"></div>
+          </div>
+
+          <div class="event-content" (click)="goToEvent(event.id)">
+            <h3>{{ event.title }}</h3>
+
+            <div class="event-meta">
+              <div class="meta-item">
+                <mat-icon>event</mat-icon>
+                <span>{{
+                  event.startDate | date: "d MMM yyyy" : "" : "it-IT"
+                }}</span>
+              </div>
+
+              <div class="meta-item" *ngIf="event.venue">
+                <mat-icon>place</mat-icon>
+                <span>{{ event.venue.name }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <button
+              mat-icon-button
+              class="edit-event-btn"
+              (click)="editEvent(event.id, $event)"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Events -->
+      <div class="no-events" *ngIf="myEvents.length === 0 && !loading">
+        <div class="no-events-icon">
+          <mat-icon>event_busy</mat-icon>
+        </div>
+        <h3>Nessun evento creato</h3>
+        <p>Inizia a creare eventi per il tuo locale</p>
+        <button mat-flat-button color="primary" (click)="goToCreateEvent()">
+          <mat-icon>add</mat-icon>
+          Crea il primo evento
+        </button>
+      </div>
+    </div>
+
+    <!-- Past Events Section for LOCAL -->
+    <div class="events-section past-events-section" *ngIf="isLocal()">
+      <div class="section-header">
+        <div class="section-title">
+          <mat-icon>history</mat-icon>
+          <h2>Eventi Conclusi</h2>
+        </div>
+      </div>
+
+      <div>
+        <div class="events-grid" *ngIf="myPastEvents.length > 0">
+          <div
+            class="event-card past-card"
+            *ngFor="let event of myPastEvents"
+            (click)="goToEvent(event.id)"
+          >
+            <div class="event-image">
+              <img
+                [src]="event.imageUrl || 'https://via.placeholder.com/400x250'"
+                [alt]="event.title"
+              />
+              <div class="image-overlay"></div>
+              <div class="past-badge">Concluso</div>
+            </div>
+            <div class="event-content">
+              <h3>{{ event.title }}</h3>
+              <div class="event-meta">
+                <div class="meta-item">
+                  <mat-icon>event</mat-icon>
+                  <span>{{
+                    event.startDate | date: "d MMM yyyy" : "" : "it-IT"
+                  }}</span>
+                </div>
+                <div class="meta-item" *ngIf="event.venue">
+                  <mat-icon>place</mat-icon>
+                  <span>{{ event.venue.name }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-events" *ngIf="myPastEvents.length === 0">
+          <div class="no-events-icon"><mat-icon>event_available</mat-icon></div>
+          <h3>Nessun evento concluso</h3>
+          <p>Gli eventi passati appariranno qui</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Events Section for USER -->
+    <div class="events-section" *ngIf="isUser()">
+      <div class="section-header">
+        <div class="section-title">
+          <mat-icon>confirmation_number</mat-icon>
+          <h2>Prossimi Eventi</h2>
+        </div>
+      </div>
+
+      <div class="events-grid" *ngIf="participatingEvents.length > 0">
+        <div
+          class="event-card"
+          *ngFor="let event of participatingEvents"
+          (click)="goToEvent(event.id)"
+        >
+          <div class="event-image">
+            <img
+              [src]="event.imageUrl || 'https://via.placeholder.com/400x250'"
+              [alt]="event.title"
+            />
+            <div class="image-overlay"></div>
+          </div>
+          <div class="event-content">
+            <h3>{{ event.title }}</h3>
+            <div class="event-meta">
+              <div class="meta-item">
+                <mat-icon>event</mat-icon>
+                <span>{{
+                  event.startDate | date: "d MMM yyyy" : "" : "it-IT"
+                }}</span>
+              </div>
+              <div class="meta-item" *ngIf="event.venue">
+                <mat-icon>place</mat-icon>
+                <span>{{ event.venue.name }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="no-events"
+        *ngIf="participatingEvents.length === 0 && !loading"
+      >
+        <div class="no-events-icon"><mat-icon>event_busy</mat-icon></div>
+        <h3>Nessun evento in programma</h3>
+        <p>Scopri gli eventi nella tua zona</p>
+        <button mat-flat-button color="primary" routerLink="/events">
+          <mat-icon>explore</mat-icon>
+          Esplora Eventi
+        </button>
+      </div>
+    </div>
+
+    <!-- Eventi passati USER -->
+    <div
+      class="events-section past-events-section"
+      *ngIf="isUser() && pastParticipatingEvents.length > 0"
+    >
+      <div class="section-header">
+        <div class="section-title">
+          <mat-icon>history</mat-icon>
+          <h2>Eventi Passati</h2>
+        </div>
+      </div>
+
+      <div class="events-grid">
+        <div
+          class="event-card past-card"
+          *ngFor="let event of pastParticipatingEvents"
+          (click)="goToEvent(event.id)"
+        >
+          <div class="event-image">
+            <img
+              [src]="event.imageUrl || 'https://via.placeholder.com/400x250'"
+              [alt]="event.title"
+            />
+            <div class="image-overlay"></div>
+            <div class="past-badge">Concluso</div>
+          </div>
+          <div class="event-content">
+            <h3>{{ event.title }}</h3>
+            <div class="event-meta">
+              <div class="meta-item">
+                <mat-icon>event</mat-icon>
+                <span>{{
+                  event.startDate | date: "d MMM yyyy" : "" : "it-IT"
+                }}</span>
+              </div>
+              <div class="meta-item" *ngIf="event.venue">
+                <mat-icon>place</mat-icon>
+                <span>{{ event.venue.name }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="loading">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Caricamento profilo...</p>
+    </div>
+  </div>
+</div>

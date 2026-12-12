@@ -1,0 +1,170 @@
+<app-navbar></app-navbar>
+
+<div class="vc-page">
+  <div class="vc-container">
+
+    <!-- Header pagina -->
+    <div class="vc-header">
+      <button class="vc-back" type="button" (click)="cancel()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="vc-header__text">
+        <h1 class="vc-header__title">Crea Locale</h1>
+        <p class="vc-header__sub">Registra il tuo locale su 2Night</p>
+      </div>
+    </div>
+
+    <form [formGroup]="venueForm" (ngSubmit)="onSubmit()" class="vc-form" novalidate>
+
+      <!-- SEZIONE: Info base -->
+      <div class="vc-section">
+        <div class="vc-section__label">Info base</div>
+
+        <div class="vc-field">
+          <label class="vc-field__label">Nome Locale *</label>
+          <input class="vc-field__input" type="text" formControlName="name"
+                 placeholder="Es. Street 66" />
+          <span class="vc-field__error"
+                *ngIf="venueForm.get('name')?.touched && venueForm.get('name')?.invalid">
+            Il nome è obbligatorio
+          </span>
+        </div>
+
+        <div class="vc-field">
+          <label class="vc-field__label">Descrizione *</label>
+          <textarea class="vc-field__input vc-field__input--textarea"
+                    formControlName="description" rows="4"
+                    placeholder="Descrivi il tuo locale..."></textarea>
+          <span class="vc-field__error"
+                *ngIf="venueForm.get('description')?.touched && venueForm.get('description')?.invalid">
+            La descrizione è obbligatoria
+          </span>
+        </div>
+      </div>
+
+      <!-- SEZIONE: Indirizzo -->
+      <div class="vc-section">
+        <div class="vc-section__label">Indirizzo</div>
+
+        <div class="vc-field">
+          <label class="vc-field__label">Indirizzo *</label>
+          <input class="vc-field__input" type="text" formControlName="address"
+                 placeholder="Via Roma, 123" />
+          <span class="vc-field__error"
+                *ngIf="venueForm.get('address')?.touched && venueForm.get('address')?.invalid">
+            L'indirizzo è obbligatorio
+          </span>
+        </div>
+
+        <div class="vc-row">
+          <div class="vc-field vc-field--city">
+            <label class="vc-field__label">Città *</label>
+            <app-city-autocomplete formControlName="city"></app-city-autocomplete>
+          </div>
+
+          <div class="vc-field vc-field--cap">
+            <label class="vc-field__label">CAP</label>
+            <input class="vc-field__input" type="text" formControlName="postalCode"
+                   placeholder="20100" inputmode="numeric" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SEZIONE: GPS -->
+      <div class="vc-section">
+        <div class="vc-section__label">Posizione GPS *</div>
+        <p class="vc-section__hint">Necessaria per mostrare il locale sulla mappa</p>
+
+        <div class="vc-gps-actions">
+          <button class="vc-btn vc-btn--primary" type="button" (click)="getCurrentLocation()">
+            <mat-icon>gps_fixed</mat-icon>
+            Rileva GPS
+          </button>
+          <button class="vc-btn vc-btn--ghost" type="button" (click)="searchCoordinatesByAddress()">
+            <mat-icon>search</mat-icon>
+            Cerca da indirizzo
+          </button>
+        </div>
+
+        <div class="vc-row">
+          <div class="vc-field">
+            <label class="vc-field__label">Latitudine *</label>
+            <input class="vc-field__input" type="number" step="0.000001"
+                   formControlName="latitude" placeholder="45.4642"
+                   inputmode="decimal" />
+            <span class="vc-field__error"
+                  *ngIf="venueForm.get('latitude')?.touched && venueForm.get('latitude')?.invalid">
+              Obbligatoria
+            </span>
+          </div>
+
+          <div class="vc-field">
+            <label class="vc-field__label">Longitudine *</label>
+            <input class="vc-field__input" type="number" step="0.000001"
+                   formControlName="longitude" placeholder="9.1900"
+                   inputmode="decimal" />
+            <span class="vc-field__error"
+                  *ngIf="venueForm.get('longitude')?.touched && venueForm.get('longitude')?.invalid">
+              Obbligatoria
+            </span>
+          </div>
+        </div>
+
+        <div class="vc-coords-ok"
+             *ngIf="venueForm.get('latitude')?.value && venueForm.get('longitude')?.value">
+          <mat-icon>check_circle</mat-icon>
+          <span>
+            {{ venueForm.get('latitude')?.value | number:'1.6-6' }},
+            {{ venueForm.get('longitude')?.value | number:'1.6-6' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- SEZIONE: Contatti -->
+      <div class="vc-section">
+        <div class="vc-section__label">Contatti <span class="vc-section__opt">(opzionali)</span></div>
+
+        <div class="vc-field">
+          <label class="vc-field__label">Telefono</label>
+          <input class="vc-field__input" type="tel" formControlName="phoneNumber"
+                 placeholder="+39 02 1234567" inputmode="tel" />
+        </div>
+
+        <div class="vc-field">
+          <label class="vc-field__label">Sito Web</label>
+          <input class="vc-field__input" type="text" formControlName="website"
+                 placeholder="www.ilmiolocale.it" inputmode="url" />
+        </div>
+      </div>
+
+      <!-- SEZIONE: Logo -->
+      <div class="vc-section">
+        <div class="vc-section__label">Logo <span class="vc-section__opt">(opzionale)</span></div>
+        <div class="vc-image-upload">
+          <app-image-upload
+            [currentImageUrl]="venueForm.get('logoUrl')?.value"
+            [uploadType]="'venue'"
+            (imageUploaded)="onImageUploaded($event)">
+          </app-image-upload>
+        </div>
+      </div>
+
+      <!-- Errore server -->
+      <div class="vc-error-banner" *ngIf="errorMessage">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Actions -->
+      <div class="vc-actions">
+        <button class="vc-btn vc-btn--ghost vc-btn--cancel" type="button" (click)="cancel()">
+          Annulla
+        </button>
+        <button class="vc-btn vc-btn--solid" type="submit" [disabled]="!venueForm.valid">
+          Crea Locale
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

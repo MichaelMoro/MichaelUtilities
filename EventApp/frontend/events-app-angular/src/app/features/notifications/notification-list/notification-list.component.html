@@ -1,0 +1,81 @@
+<!-- Navbar Moderna -->
+<app-navbar></app-navbar>
+
+<div class="notifications-wrapper">
+
+  <!-- Header con Gradient -->
+  <div class="notifications-header">
+
+    <div class="header-content">
+      <div class="header-icon">
+        <mat-icon>notifications</mat-icon>
+      </div>
+      <h1>Notifiche</h1>
+      <p>Resta sempre aggiornato</p>
+    </div>
+
+    <button
+      mat-stroked-button
+      class="mark-all-btn"
+      (click)="markAllAsRead()"
+      *ngIf="notifications.length > 0"
+    >
+      <mat-icon>done_all</mat-icon>
+      <span>Tutte lette</span>
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div class="notifications-content">
+
+    <!-- Notifications List -->
+    <div class="notifications-list" *ngIf="!loading && notifications.length > 0">
+      <div
+        class="notification-item"
+        *ngFor="let notification of notifications"
+        [class.unread]="!notification.isRead"
+        (click)="markAsRead(notification)"
+      >
+        <!-- Icon -->
+        <div class="notif-icon" [ngClass]="getNotificationColor(notification.type)">
+          <mat-icon>{{ getNotificationIcon(notification.type) }}</mat-icon>
+        </div>
+
+        <!-- Content -->
+        <div class="notif-content">
+          <div class="notif-header">
+            <h3>{{ notification.title }}</h3>
+            <div class="new-badge" *ngIf="!notification.isRead">Nuovo</div>
+          </div>
+          <p>{{ notification.message }}</p>
+          <small>{{ notification.createdAt | date: 'dd MMM yyyy, HH:mm' : '' : 'it-IT' }}</small>
+        </div>
+
+        <!-- Delete Action -->
+        <button
+          mat-icon-button
+          class="delete-btn"
+          (click)="deleteNotification(notification.id, $event)"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && notifications.length === 0">
+      <div class="empty-icon">
+        <mat-icon>notifications_none</mat-icon>
+      </div>
+      <h2>Nessuna notifica</h2>
+      <p>Quando riceverai notifiche, appariranno qui</p>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner-custom"></div>
+      <p>Caricamento notifiche...</p>
+    </div>
+
+  </div>
+</div>

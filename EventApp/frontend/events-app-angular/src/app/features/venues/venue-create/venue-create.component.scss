@@ -1,0 +1,265 @@
+@import "variables";
+
+// ── Layout ─────────────────────────────────
+.vc-page {
+  padding-top: 56px; // altezza navbar
+  min-height: 100vh;
+  background: $bg;
+}
+
+.vc-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: $space-6 $space-5 $space-10;
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $space-4 $space-4 $space-10;
+  }
+}
+
+// ── Header ─────────────────────────────────
+.vc-header {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  margin-bottom: $space-8;
+  padding-bottom: $space-6;
+  border-bottom: 1px solid $border;
+}
+
+.vc-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: $surface;
+  border: 1px solid $border;
+  color: $ink;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background $transition-fast;
+
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+  &:hover { background: $bg-off; }
+}
+
+.vc-header__title {
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-extrabold;
+  letter-spacing: -0.02em;
+  color: $ink;
+  margin: 0;
+}
+
+.vc-header__sub {
+  font-size: $font-size-sm;
+  color: $ink-3;
+  margin: $space-1 0 0;
+}
+
+// ── Form ───────────────────────────────────
+.vc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+// ── Sections ───────────────────────────────
+.vc-section {
+  padding: $space-6 0;
+  border-bottom: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  &:last-of-type { border-bottom: none; }
+}
+
+.vc-section__label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $ink-3;
+}
+
+.vc-section__hint {
+  font-size: $font-size-sm;
+  color: $ink-3;
+  margin: 0;
+}
+
+.vc-section__opt {
+  font-weight: $font-weight-normal;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+// ── Fields ─────────────────────────────────
+.vc-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.vc-field__label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $ink-2;
+}
+
+.vc-field__input {
+  height: 52px;
+  padding: 0 $space-4;
+  background: $surface;
+  border: 1px solid $border;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $ink;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color $transition-fast;
+
+  &::placeholder { color: $ink-4; }
+  &:focus { border-color: $ink; }
+
+  &--textarea {
+    height: auto;
+    padding: $space-3 $space-4;
+    resize: vertical;
+    min-height: 100px;
+  }
+}
+
+.vc-field__error {
+  font-size: $font-size-xs;
+  color: $signal;
+}
+
+.vc-field--city { flex: 2; }
+.vc-field--cap  { flex: 1; }
+
+// ── Row (2 col) ────────────────────────────
+.vc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @media (max-width: 400px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── GPS actions ────────────────────────────
+.vc-gps-actions {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+// ── Coordinate ok ──────────────────────────
+.vc-coords-ok {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  background: $surface;
+  border: 1px solid $border;
+  font-size: $font-size-sm;
+  color: $ink-2;
+  font-family: $font-mono;
+
+  mat-icon {
+    font-size: 16px; width: 16px; height: 16px;
+    color: #22c55e;
+  }
+}
+
+// ── Image upload wrapper ────────────────────
+.vc-image-upload {
+  // il componente interno gestisce il proprio stile
+}
+
+// ── Error banner ───────────────────────────
+.vc-error-banner {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  background: $signal-soft;
+  border: 1px solid rgba($signal, 0.3);
+  font-size: $font-size-sm;
+  color: $signal-dark;
+  margin-top: $space-4;
+
+  mat-icon { font-size: 18px; width: 18px; height: 18px; color: $signal; flex-shrink: 0; }
+}
+
+// ── Buttons ────────────────────────────────
+.vc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  height: 52px !important;
+  min-height: 52px !important;
+  padding: 0 $space-5 !important;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  border: none;
+  border-radius: 0 !important;
+  transition: background $transition-fast;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  line-height: 1;
+
+  mat-icon { font-size: 18px; width: 18px; height: 18px; flex-shrink: 0; }
+
+  &--solid {
+    background: $ink;
+    color: $surface;
+    &:hover:not(:disabled) { background: $ink-2; }
+    &:disabled { background: $ink-4; cursor: not-allowed; }
+    &:active:not(:disabled) { transform: scale(0.99); }
+  }
+
+  &--primary {
+    background: $ink;
+    color: $surface;
+    &:hover { background: $ink-2; }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $ink;
+    border: 1px solid $border !important;
+    &:hover { background: $bg-off; }
+  }
+}
+
+// ── Actions row ────────────────────────────
+.vc-actions {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-8;
+  padding-top: $space-6;
+  border-top: 1px solid $border;
+
+  .vc-btn--cancel { flex-shrink: 0; }
+  .vc-btn--solid  { flex: 1; }
+
+  @media (max-width: $breakpoint-sm) {
+    flex-direction: column-reverse;
+    .vc-btn { width: 100%; }
+  }
+}

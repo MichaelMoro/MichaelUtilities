@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" width="400" height="140">
+  <defs>
+    <linearGradient id="g1_full" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF007F" />
+      <stop offset="50%" stop-color="#7928CA" />
+      <stop offset="100%" stop-color="#00DFD8" />
+    </linearGradient>
+    <filter id="glow1_full" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <rect width="400" height="140" rx="24" fill="#0B0914" />
+  <g transform="translate(30, 25)" filter="url(#glow1_full)">
+    <path d="M45 10 A35 35 0 1 0 80 65 A28 28 0 1 1 45 10 Z" fill="url(#g1_full)" />
+    <rect x="46" y="34" width="4" height="16" rx="2" fill="#00DFD8" />
+    <rect x="54" y="24" width="4" height="28" rx="2" fill="#FF007F" />
+    <rect x="62" y="30" width="4" height="20" rx="2" fill="#00DFD8" />
+    <rect x="70" y="38" width="4" height="12" rx="2" fill="#7928CA" />
+  </g>
+  <text x="135" y="88" font-family="'Segoe UI', Roboto, Helvetica, sans-serif" font-weight="900" font-size="56" fill="#FFFFFF" letter-spacing="-1">
+    <tspan fill="url(#g1_full)">2</tspan>Night
+  </text>
+</svg>
